@@ -14,6 +14,7 @@ import {
   setAddressFormFirstName,
   setAddressFormLastName,
   setAddressFormIdentityNumber,
+  setAddressFormIsNotCitizen,
   setAddressFormPhone,
   setAddressFormAddressLine1,
   setAddressFormAddressLine2,
@@ -39,6 +40,8 @@ interface Props {
   saveButtonText: string;
   savingButtonText: string;
   cancelButtonText: string;
+  citizenText: string;
+  notCitizenText: string;
   onClose: () => void;
   onSaved: () => void;
 }
@@ -68,6 +71,8 @@ const AddressModal = observer(function AddressModal({
   saveButtonText,
   savingButtonText,
   cancelButtonText,
+  citizenText,
+  notCitizenText,
   onClose,
   onSaved,
 }: Props) {
@@ -170,10 +175,40 @@ const AddressModal = observer(function AddressModal({
           "addr-last-name",
         );
       case "identityNumber":
-        return renderInput(
-          addressForm.identityNumber,
-          setAddressFormIdentityNumber,
-          "addr-identity",
+        // Identity number required only from Turkish citizens: a citizenship choice comes
+        // first, and "not a citizen" hides the field (the SDK then saves it as null).
+        return (
+          <Fragment>
+            {addressForm.isCitizenshipSelectionVisible && (
+              <fieldset
+                className="kombos-address-modal__citizenship"
+                aria-label={addressForm.identityNumber?.label}
+              >
+                {[false, true].map((isNotCitizen) => (
+                  <label
+                    key={String(isNotCitizen)}
+                    className="kombos-address-modal__citizenship-option"
+                  >
+                    <input
+                      type="radio"
+                      name="addr-citizenship"
+                      checked={!!addressForm.isNotCitizen === isNotCitizen}
+                      onChange={() =>
+                        setAddressFormIsNotCitizen(addressForm, isNotCitizen)
+                      }
+                    />
+                    {isNotCitizen ? notCitizenText : citizenText}
+                  </label>
+                ))}
+              </fieldset>
+            )}
+            {!addressForm.isNotCitizen &&
+              renderInput(
+                addressForm.identityNumber,
+                setAddressFormIdentityNumber,
+                "addr-identity",
+              )}
+          </Fragment>
         );
       case "phone":
         return renderInput(

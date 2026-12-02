@@ -19,6 +19,8 @@ export function AccountAddresses({
   saveButtonText = "Save",
   savingButtonText = "Saving...",
   cancelButtonText = "Cancel",
+  citizenText = "I am a Turkish citizen",
+  notCitizenText = "I am not a Turkish citizen",
   modalTitleAdd = "Add Address",
   modalTitleEdit = "Edit Address",
   deleteConfirmMessage = "Are you sure you want to delete this address?",
@@ -104,6 +106,8 @@ export function AccountAddresses({
           saveButtonText={saveButtonText}
           savingButtonText={savingButtonText}
           cancelButtonText={cancelButtonText}
+          citizenText={citizenText}
+          notCitizenText={notCitizenText}
           onClose={handleModalClose}
           onSaved={handleModalClose}
         />

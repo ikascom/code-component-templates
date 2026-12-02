@@ -1,9 +1,11 @@
 import { observer } from "@ikas/component-utils";
+import { Fragment } from "preact";
 import {
   AddressForm,
   setAddressFormFirstName,
   setAddressFormLastName,
   setAddressFormIdentityNumber,
+  setAddressFormIsNotCitizen,
   setAddressFormAddressLine1,
   setAddressFormAddressLine2,
   setAddressFormPostalCode,
@@ -129,17 +131,48 @@ const AddressFormFields = observer(function AddressFormFields({
           renderField(form, rawName as FieldKey, !!disabled, onChange),
         )
         .filter((cell): cell is preact.JSX.Element => cell !== null);
-      if (cells.length === 0) return null;
+      // Identity number required only from Turkish citizens: the choice sits above its row.
+      const citizenship =
+        form.isCitizenshipSelectionVisible && row.includes("identityNumber") ? (
+          <fieldset
+            class="address-form-fields__citizenship"
+            aria-label={form.identityNumber?.label}
+          >
+            {[false, true].map((isNotCitizen) => (
+              <label
+                key={String(isNotCitizen)}
+                class="address-form-fields__citizenship-option"
+              >
+                <input
+                  type="radio"
+                  name="addr-citizenship"
+                  checked={!!form.isNotCitizen === isNotCitizen}
+                  disabled={disabled}
+                  onChange={() => {
+                    setAddressFormIsNotCitizen(form, isNotCitizen);
+                    onChange();
+                  }}
+                />
+                {isNotCitizen ? "TC vatandaşı değilim" : "TC vatandaşıyım"}
+              </label>
+            ))}
+          </fieldset>
+        ) : null;
+      if (cells.length === 0 && !citizenship) return null;
       return (
-        <div
-          key={rowIdx}
-          class="address-form-fields__row"
-          style={{
-            gridTemplateColumns: `repeat(${cells.length}, minmax(0, 1fr))`,
-          }}
-        >
-          {cells}
-        </div>
+        <Fragment key={rowIdx}>
+          {citizenship}
+          {cells.length > 0 && (
+            <div
+              class="address-form-fields__row"
+              style={{
+                gridTemplateColumns: `repeat(${cells.length}, minmax(0, 1fr))`,
+              }}
+            >
+              {cells}
+            </div>
+          )}
+        </Fragment>
       );
     })
     .filter((row): row is preact.JSX.Element => row !== null);
@@ -161,6 +194,8 @@ function renderField(
     | FormFieldShape
     | undefined;
   if (!field) return null;
+  // "Not a Turkish citizen": the SDK saves the address without an identity number.
+  if (fieldName === "identityNumber" && form.isNotCitizen) return null;
 
   const inputId = `addr-${fieldName}`;
   const labelText = field.label ?? "";

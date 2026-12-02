@@ -4949,6 +4949,22 @@
           "groupId": "addressModal"
         },
         {
+          "name": "citizenText",
+          "displayName": "Citizen Option Text",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "I am a Turkish citizen",
+          "groupId": "addressModal"
+        },
+        {
+          "name": "notCitizenText",
+          "displayName": "Non-citizen Option Text",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "I am not a Turkish citizen",
+          "groupId": "addressModal"
+        },
+        {
           "name": "deleteConfirmTitle",
           "displayName": "Delete Confirmation Title",
           "type": "TEXT",

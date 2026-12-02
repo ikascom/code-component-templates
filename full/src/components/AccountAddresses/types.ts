@@ -9,6 +9,8 @@ export interface Props {
   saveButtonText?: string;
   savingButtonText?: string;
   cancelButtonText?: string;
+  citizenText?: string;
+  notCitizenText?: string;
   deleteConfirmTitle?: string;
   deleteConfirmMessage?: string;
   deleteButtonText?: string;

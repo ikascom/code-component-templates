@@ -81,3 +81,19 @@ select.address-form-fields__input {
   font-size: var(--text-small);
   color: var(--color-error);
 }
+
+.address-form-fields__citizenship {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-md);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.address-form-fields__citizenship-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
