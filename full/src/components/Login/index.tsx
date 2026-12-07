@@ -4,6 +4,8 @@ import {
   Router,
   getLoginForm,
   handleSocialLogin,
+  getSmsLoginForm,
+  initSmsLoginForm,
 } from "@ikas/bp-storefront";
 import { useRedirectIfLoggedIn } from "../../hooks/useRedirectIfLoggedIn";
 
@@ -16,6 +18,7 @@ export function Login(props: Props) {
 
   const isChecking = useRedirectIfLoggedIn(() => {
     initLoginForm(loginForm);
+    initSmsLoginForm(getSmsLoginForm(customerStore));
     handleSocialLogin(customerStore).then((result) => {
       if (result.status === "success") {
         Router.navigateToPage("ACCOUNT");

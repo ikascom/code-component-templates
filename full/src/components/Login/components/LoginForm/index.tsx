@@ -8,6 +8,7 @@ import {
   getLoginForm,
 } from "@ikas/bp-storefront";
 import { observer } from "@ikas/component-utils";
+import { useState } from "preact/hooks";
 
 import { Props } from "../../types";
 import Button from "../../../../sub-components/Button";
@@ -15,6 +16,7 @@ import Input from "../../../../sub-components/Input";
 import FormItem from "../../../../sub-components/FormItem";
 import SocialLoginButton from "../../../../sub-components/SocialLoginButton";
 import { GoogleSVG, FacebookSVG } from "../../../../sub-components/icons";
+import SmsLoginFlow from "../../../../sub-components/SmsLoginFlow";
 
 interface LoginFormProps extends Props {
   loginForm: ReturnType<typeof getLoginForm>;
@@ -37,7 +39,14 @@ const LoginForm = observer(function LoginForm({
   googleButtonText = "Sign in with Google",
   facebookButtonText = "Sign in with Facebook",
   dividerText = "or",
+  loginMode = "email",
+  phoneAltButtonText = "Sign in with phone",
+  ...smsProps
 }: LoginFormProps) {
+  // "both": the email form first, with a button that swaps it for the SMS flow.
+  const [isPhoneChosen, setIsPhoneChosen] = useState(false);
+  const showPhoneFlow =
+    loginMode === "phone" || (loginMode === "both" && isPhoneChosen);
   const showSocialLogin = showGoogleLogin || showFacebookLogin;
 
   const handleSubmit = async (e: Event) => {
@@ -60,110 +69,148 @@ const LoginForm = observer(function LoginForm({
         />
       </div>
 
-      {loginForm.isFailure && loginForm.responseMessage && (
-        <div className="login__error-banner text-sm-regular">
-          {loginForm.responseMessage}
-        </div>
-      )}
-
-      {showSocialLogin && (
-        <div className="login__social">
-          {showGoogleLogin && (
-            <SocialLoginButton
-              icon={<GoogleSVG />}
-              onClick={() => socialLogin(customerStore, "google")}
-            >
-              {googleButtonText}
-            </SocialLoginButton>
-          )}
-          {showFacebookLogin && (
-            <SocialLoginButton
-              icon={<FacebookSVG />}
-              onClick={() => socialLogin(customerStore, "facebook")}
-            >
-              {facebookButtonText}
-            </SocialLoginButton>
-          )}
-        </div>
-      )}
-
-      {showSocialLogin && (
-        <div className="login__divider">
-          <span className="login__divider-line" />
-          <span className="login__divider-text text-xs-regular">
-            {dividerText}
-          </span>
-          <span className="login__divider-line" />
-        </div>
-      )}
-
-      <form className="login__form" onSubmit={handleSubmit}>
-        <FormItem
-          label={emailLabel}
-          htmlFor="login-email"
-          status={loginForm.email?.hasError ? "error" : "default"}
-          helper={
-            loginForm.email?.hasError ? loginForm.email.message : undefined
+      {showPhoneFlow ? (
+        <SmsLoginFlow
+          {...smsProps}
+          emailLabel={emailLabel}
+          passwordLabel={passwordLabel}
+          forgotPasswordText={forgotPasswordText}
+          onBack={
+            loginMode === "both" ? () => setIsPhoneChosen(false) : undefined
           }
-        >
-          <Input
-            id="login-email"
-            type="email"
-            name="email"
-            autoComplete="email"
-            placeholder={emailPlaceholder}
-            value={loginForm.email?.value ?? ""}
-            onInput={(e: Event) =>
-              setLoginFormEmail(loginForm, (e.target as HTMLInputElement).value)
-            }
-          />
-        </FormItem>
+        />
+      ) : (
+        <>
+          {loginForm.isFailure && loginForm.responseMessage && (
+            <div className="login__error-banner text-sm-regular">
+              {loginForm.responseMessage}
+            </div>
+          )}
 
-        <FormItem
-          label={passwordLabel}
-          htmlFor="login-password"
-          status={loginForm.password?.hasError ? "error" : "default"}
-          helper={
-            loginForm.password?.hasError
-              ? loginForm.password.message
-              : undefined
-          }
-        >
-          <Input
-            id="login-password"
-            password
-            name="current-password"
-            autoComplete="current-password"
-            placeholder={passwordPlaceholder}
-            value={loginForm.password?.value ?? ""}
-            onInput={(e: Event) =>
-              setLoginFormPassword(
-                loginForm,
-                (e.target as HTMLInputElement).value,
-              )
-            }
-          />
-        </FormItem>
+          {showSocialLogin && (
+            <div className="login__social">
+              {showGoogleLogin && (
+                <SocialLoginButton
+                  icon={<GoogleSVG />}
+                  onClick={() => socialLogin(customerStore, "google")}
+                >
+                  {googleButtonText}
+                </SocialLoginButton>
+              )}
+              {showFacebookLogin && (
+                <SocialLoginButton
+                  icon={<FacebookSVG />}
+                  onClick={() => socialLogin(customerStore, "facebook")}
+                >
+                  {facebookButtonText}
+                </SocialLoginButton>
+              )}
+            </div>
+          )}
 
-        <div className="login__options">
-          <button
-            type="button"
-            className="login__forgot text-sm-regular"
-            onClick={() => Router.navigateToPage("FORGOT_PASSWORD")}
-          >
-            {forgotPasswordText}
-          </button>
-        </div>
+          {showSocialLogin && (
+            <div className="login__divider">
+              <span className="login__divider-line" />
+              <span className="login__divider-text text-xs-regular">
+                {dividerText}
+              </span>
+              <span className="login__divider-line" />
+            </div>
+          )}
 
-        <Button
-          variant="primary"
-          size="s"
-          className="login__submit-btn"
-          disabled={loginForm.isSubmitting}
-        >
-          {loginForm.isSubmitting ? submittingButtonText : submitButtonText}
-        </Button>
-      </form>
+          <form className="login__form" onSubmit={handleSubmit}>
+            <FormItem
+              label={emailLabel}
+              htmlFor="login-email"
+              status={loginForm.email?.hasError ? "error" : "default"}
+              helper={
+                loginForm.email?.hasError ? loginForm.email.message : undefined
+              }
+            >
+              <Input
+                id="login-email"
+                type="email"
+                name="email"
+                autoComplete="email"
+                placeholder={emailPlaceholder}
+                value={loginForm.email?.value ?? ""}
+                onInput={(e: Event) =>
+                  setLoginFormEmail(
+                    loginForm,
+                    (e.target as HTMLInputElement).value,
+                  )
+                }
+              />
+            </FormItem>
+
+            <FormItem
+              label={passwordLabel}
+              htmlFor="login-password"
+              status={loginForm.password?.hasError ? "error" : "default"}
+              helper={
+                loginForm.password?.hasError
+                  ? loginForm.password.message
+                  : undefined
+              }
+            >
+              <Input
+                id="login-password"
+                password
+                name="current-password"
+                autoComplete="current-password"
+                placeholder={passwordPlaceholder}
+                value={loginForm.password?.value ?? ""}
+                onInput={(e: Event) =>
+                  setLoginFormPassword(
+                    loginForm,
+                    (e.target as HTMLInputElement).value,
+                  )
+                }
+              />
+            </FormItem>
+
+            <div className="login__options">
+              <button
+                type="button"
+                className="login__forgot text-sm-regular"
+                onClick={() => Router.navigateToPage("FORGOT_PASSWORD")}
+              >
+                {forgotPasswordText}
+              </button>
+            </div>
+
+            <Button
+              variant="primary"
+              size="s"
+              className="login__submit-btn"
+              disabled={loginForm.isSubmitting}
+            >
+              {loginForm.isSubmitting ? submittingButtonText : submitButtonText}
+            </Button>
+          </form>
+
+          {loginMode === "both" && (
+            <>
+              <div className="login__divider">
+                <span className="login__divider-line" />
+                <span className="login__divider-text text-xs-regular">
+                  {dividerText}
+                </span>
+                <span className="login__divider-line" />
+              </div>
+              <Button
+                type="button"
+                variant="secondary"
+                size="s"
+                className="login__submit-btn"
+                onClick={() => setIsPhoneChosen(true)}
+              >
+                {phoneAltButtonText}
+              </Button>
+            </>
+          )}
+        </>
+      )}
 
       <div className="login__footer">
         <button

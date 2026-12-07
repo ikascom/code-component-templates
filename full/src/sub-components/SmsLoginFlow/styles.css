@@ -1,0 +1,119 @@
+.sms-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sms-flow__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sms-flow__title {
+  color: var(--kombos-gray-900);
+  margin: 0;
+}
+
+.sms-flow__subtitle {
+  color: var(--kombos-gray-700);
+  margin: 0;
+}
+
+.sms-flow__error {
+  padding: 0.75rem 1rem;
+  background: rgba(255, 60, 72, 0.08);
+  border: 1px solid var(--kombos-error);
+  border-radius: 6px;
+  color: var(--kombos-error);
+}
+
+.sms-flow__text-btn {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--kombos-gray-900);
+  cursor: pointer;
+}
+
+.sms-flow__text-btn:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.sms-flow__text-btn:disabled {
+  color: var(--kombos-gray-500);
+  cursor: default;
+}
+
+.sms-flow__resend {
+  color: var(--kombos-gray-700);
+  margin: 0;
+  text-align: center;
+}
+
+.sms-flow__submit-btn {
+  width: 100%;
+}
+
+/* Account link block (profile step, email already registered) */
+.sms-flow__link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--kombos-gray-200);
+  border-radius: 6px;
+}
+
+.sms-flow__link-info,
+.sms-flow__link-alt {
+  color: var(--kombos-gray-700);
+  margin: 0;
+}
+
+.sms-flow__forgot {
+  align-self: flex-end;
+  text-decoration: underline;
+}
+
+/* Consents */
+.sms-flow__consents {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sms-flow__consent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sms-flow__consent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.sms-flow__consent-row > .kombos-checkbox {
+  margin-top: 3px;
+}
+
+.sms-flow__consent-label {
+  color: var(--kombos-gray-700);
+  margin-top: 1px;
+}
+
+a.sms-flow__consent-label {
+  text-decoration: none;
+}
+
+a.sms-flow__consent-label:hover {
+  color: var(--kombos-gray-900);
+}
+
+.sms-flow__consent-error {
+  color: var(--kombos-error);
+  padding-left: 1.5rem;
+}

@@ -452,6 +452,240 @@
           "required": false,
           "groupId": "socialLogin",
           "defaultValue": "or"
+        },
+        {
+          "name": "loginMode",
+          "displayName": "Login Method",
+          "type": "ENUM",
+          "required": false,
+          "description": "Email: email form only. Phone: SMS code flow only. Email and Phone: email form with a phone option",
+          "defaultValue": "email",
+          "groupId": "sms",
+          "enumTypeId": "SMEI341eRb"
+        },
+        {
+          "name": "phoneAltButtonText",
+          "displayName": "Phone Login Button Text",
+          "type": "TEXT",
+          "required": false,
+          "description": "Shown under the email form when the login method is Email and Phone",
+          "defaultValue": "Sign in with phone",
+          "groupId": "sms"
+        },
+        {
+          "name": "phoneLabel",
+          "displayName": "Phone Label",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Phone Number",
+          "groupId": "sms-phone"
+        },
+        {
+          "name": "phonePlaceholder",
+          "displayName": "Phone Placeholder",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "+90 5XX XXX XX XX",
+          "groupId": "sms-phone"
+        },
+        {
+          "name": "smsInfoText",
+          "displayName": "Phone Info Text",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "We will send a verification code to this number. Enter it with its country code.",
+          "groupId": "sms-phone"
+        },
+        {
+          "name": "sendCodeButtonText",
+          "displayName": "Send Code Button Text",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Send Code",
+          "groupId": "sms-phone"
+        },
+        {
+          "name": "sendingCodeButtonText",
+          "displayName": "Sending Code Button Text",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Sending...",
+          "groupId": "sms-phone"
+        },
+        {
+          "name": "otpTitle",
+          "displayName": "Code Step Title",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Enter the Code",
+          "groupId": "sms-code"
+        },
+        {
+          "name": "otpSentText",
+          "displayName": "Code Sent Text",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "We sent a verification code to",
+          "groupId": "sms-code"
+        },
+        {
+          "name": "otpCodeLabel",
+          "displayName": "Code Label",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Verification Code",
+          "groupId": "sms-code"
+        },
+        {
+          "name": "otpSubmitButtonText",
+          "displayName": "Verify Button Text",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Verify",
+          "groupId": "sms-code"
+        },
+        {
+          "name": "otpSubmittingButtonText",
+          "displayName": "Verifying Button Text",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Verifying...",
+          "groupId": "sms-code"
+        },
+        {
+          "name": "otpResendPromptText",
+          "displayName": "Resend Prompt Text",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Didn't get the code?",
+          "groupId": "sms-code"
+        },
+        {
+          "name": "otpResendLinkText",
+          "displayName": "Resend Link Text",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Resend",
+          "groupId": "sms-code"
+        },
+        {
+          "name": "otpBackText",
+          "displayName": "Back Link Text",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Back",
+          "groupId": "sms-code"
+        },
+        {
+          "name": "profileTitle",
+          "displayName": "Profile Step Title",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Complete Your Profile",
+          "groupId": "sms-profile"
+        },
+        {
+          "name": "profileButtonText",
+          "displayName": "Profile Button Text",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Continue",
+          "groupId": "sms-profile"
+        },
+        {
+          "name": "profileSubmittingButtonText",
+          "displayName": "Profile Saving Button Text",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Saving...",
+          "groupId": "sms-profile"
+        },
+        {
+          "name": "linkInfoText",
+          "displayName": "Link Info Text",
+          "type": "TEXT",
+          "required": false,
+          "description": "{email} is replaced with the email the customer typed",
+          "defaultValue": "{email} already has an account. If it is yours, enter its password to link this phone number to it.",
+          "groupId": "sms-link"
+        },
+        {
+          "name": "linkPasswordPlaceholder",
+          "displayName": "Link Password Placeholder",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Enter your password",
+          "groupId": "sms-link"
+        },
+        {
+          "name": "linkButtonText",
+          "displayName": "Link Button Text",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Link My Account",
+          "groupId": "sms-link"
+        },
+        {
+          "name": "linkingButtonText",
+          "displayName": "Linking Button Text",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Linking...",
+          "groupId": "sms-link"
+        },
+        {
+          "name": "linkAltText",
+          "displayName": "Link Alternative Text",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Not your account? Change the email below to sign up.",
+          "groupId": "sms-link"
+        },
+        {
+          "name": "firstNameLabel",
+          "displayName": "First Name Label",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "First Name",
+          "groupId": "sms-profile"
+        },
+        {
+          "name": "lastNameLabel",
+          "displayName": "Last Name Label",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Last Name",
+          "groupId": "sms-profile"
+        },
+        {
+          "name": "marketingConsentText",
+          "displayName": "Marketing Consent Text",
+          "type": "RICH_TEXT",
+          "required": false,
+          "defaultValue": "<p>I want to receive emails about campaigns and promotions</p>",
+          "groupId": "sms-profile"
+        },
+        {
+          "name": "marketingConsentLink",
+          "displayName": "Marketing Consent Link",
+          "type": "LINK",
+          "required": false,
+          "groupId": "sms-profile"
+        },
+        {
+          "name": "agreementConsentText",
+          "displayName": "Membership Agreement Text",
+          "type": "RICH_TEXT",
+          "required": false,
+          "defaultValue": "<p>I accept the membership agreement</p>",
+          "groupId": "sms-profile"
+        },
+        {
+          "name": "agreementConsentLink",
+          "displayName": "Membership Agreement Link",
+          "type": "LINK",
+          "required": false,
+          "groupId": "sms-profile"
         }
       ],
       "propGroups": [
@@ -492,6 +726,30 @@
             {
               "id": "facebook",
               "name": "Facebook"
+            }
+          ]
+        },
+        {
+          "id": "sms",
+          "name": "Phone (SMS) Login",
+          "description": "Login method and the texts of the SMS code flow",
+          "children": [
+            {
+              "id": "sms-phone",
+              "name": "Phone Step"
+            },
+            {
+              "id": "sms-code",
+              "name": "Code Step"
+            },
+            {
+              "id": "sms-profile",
+              "name": "Profile Step"
+            },
+            {
+              "id": "sms-link",
+              "name": "Account Link",
+              "description": "Shown when the profile email already has an account"
             }
           ]
         }
@@ -675,6 +933,202 @@
           "required": false,
           "groupId": "socialLogin",
           "defaultValue": "or"
+        },
+        {
+          "name": "loginMode",
+          "displayName": "Login Method",
+          "type": "ENUM",
+          "required": false,
+          "description": "Email: email form only. Phone: SMS code flow only. Email and Phone: email form with a phone option",
+          "defaultValue": "email",
+          "groupId": "sms",
+          "enumTypeId": "SMEI341eRb"
+        },
+        {
+          "name": "phoneAltButtonText",
+          "displayName": "Phone Sign Up Button Text",
+          "type": "TEXT",
+          "required": false,
+          "description": "Shown under the email form when the login method is Email and Phone",
+          "defaultValue": "Sign up with phone",
+          "groupId": "sms"
+        },
+        {
+          "name": "phoneLabel",
+          "displayName": "Phone Label",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Phone Number",
+          "groupId": "sms-phone"
+        },
+        {
+          "name": "phonePlaceholder",
+          "displayName": "Phone Placeholder",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "+90 5XX XXX XX XX",
+          "groupId": "sms-phone"
+        },
+        {
+          "name": "smsInfoText",
+          "displayName": "Phone Info Text",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "We will send a verification code to this number. Enter it with its country code.",
+          "groupId": "sms-phone"
+        },
+        {
+          "name": "sendCodeButtonText",
+          "displayName": "Send Code Button Text",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Send Code",
+          "groupId": "sms-phone"
+        },
+        {
+          "name": "sendingCodeButtonText",
+          "displayName": "Sending Code Button Text",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Sending...",
+          "groupId": "sms-phone"
+        },
+        {
+          "name": "otpTitle",
+          "displayName": "Code Step Title",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Enter the Code",
+          "groupId": "sms-code"
+        },
+        {
+          "name": "otpSentText",
+          "displayName": "Code Sent Text",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "We sent a verification code to",
+          "groupId": "sms-code"
+        },
+        {
+          "name": "otpCodeLabel",
+          "displayName": "Code Label",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Verification Code",
+          "groupId": "sms-code"
+        },
+        {
+          "name": "otpSubmitButtonText",
+          "displayName": "Verify Button Text",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Verify",
+          "groupId": "sms-code"
+        },
+        {
+          "name": "otpSubmittingButtonText",
+          "displayName": "Verifying Button Text",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Verifying...",
+          "groupId": "sms-code"
+        },
+        {
+          "name": "otpResendPromptText",
+          "displayName": "Resend Prompt Text",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Didn't get the code?",
+          "groupId": "sms-code"
+        },
+        {
+          "name": "otpResendLinkText",
+          "displayName": "Resend Link Text",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Resend",
+          "groupId": "sms-code"
+        },
+        {
+          "name": "otpBackText",
+          "displayName": "Back Link Text",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Back",
+          "groupId": "sms-code"
+        },
+        {
+          "name": "profileTitle",
+          "displayName": "Profile Step Title",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Complete Your Profile",
+          "groupId": "sms-profile"
+        },
+        {
+          "name": "profileButtonText",
+          "displayName": "Profile Button Text",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Continue",
+          "groupId": "sms-profile"
+        },
+        {
+          "name": "profileSubmittingButtonText",
+          "displayName": "Profile Saving Button Text",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Saving...",
+          "groupId": "sms-profile"
+        },
+        {
+          "name": "linkInfoText",
+          "displayName": "Link Info Text",
+          "type": "TEXT",
+          "required": false,
+          "description": "{email} is replaced with the email the customer typed",
+          "defaultValue": "{email} already has an account. If it is yours, enter its password to link this phone number to it.",
+          "groupId": "sms-link"
+        },
+        {
+          "name": "linkPasswordPlaceholder",
+          "displayName": "Link Password Placeholder",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Enter your password",
+          "groupId": "sms-link"
+        },
+        {
+          "name": "linkButtonText",
+          "displayName": "Link Button Text",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Link My Account",
+          "groupId": "sms-link"
+        },
+        {
+          "name": "linkingButtonText",
+          "displayName": "Linking Button Text",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Linking...",
+          "groupId": "sms-link"
+        },
+        {
+          "name": "linkAltText",
+          "displayName": "Link Alternative Text",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Not your account? Change the email below to sign up.",
+          "groupId": "sms-link"
+        },
+        {
+          "name": "forgotPasswordText",
+          "displayName": "Forgot Password Text",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Forgot my password",
+          "groupId": "sms-link"
         }
       ],
       "propGroups": [
@@ -738,6 +1192,30 @@
             {
               "id": "facebook",
               "name": "Facebook"
+            }
+          ]
+        },
+        {
+          "id": "sms",
+          "name": "Phone (SMS) Login",
+          "description": "Login method and the texts of the SMS code flow",
+          "children": [
+            {
+              "id": "sms-phone",
+              "name": "Phone Step"
+            },
+            {
+              "id": "sms-code",
+              "name": "Code Step"
+            },
+            {
+              "id": "sms-profile",
+              "name": "Profile Step"
+            },
+            {
+              "id": "sms-link",
+              "name": "Account Link",
+              "description": "Shown when the profile email already has an account"
             }
           ]
         }
@@ -5682,6 +6160,17 @@
         "Top": "Top",
         "Middle": "Middle",
         "Bottom": "Bottom"
+      },
+      "isDynamic": false
+    },
+    {
+      "id": "SMEI341eRb",
+      "name": "Login Mode",
+      "type": "enum",
+      "enumOptions": {
+        "Email": "email",
+        "Phone": "phone",
+        "Email and Phone": "both"
       },
       "isDynamic": false
     }

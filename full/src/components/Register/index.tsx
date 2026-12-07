@@ -2,6 +2,8 @@ import {
   customerStore,
   getRegisterForm,
   initRegisterForm,
+  getSmsLoginForm,
+  initSmsLoginForm,
 } from "@ikas/bp-storefront";
 import { useRedirectIfLoggedIn } from "../../hooks/useRedirectIfLoggedIn";
 
@@ -14,6 +16,7 @@ export function Register(props: Props) {
 
   const isChecking = useRedirectIfLoggedIn(() => {
     initRegisterForm(registerForm);
+    initSmsLoginForm(getSmsLoginForm(customerStore));
   });
 
   if (isChecking) return <PageLoader />;
