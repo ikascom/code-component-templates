@@ -668,6 +668,106 @@
           "required": false,
           "groupId": "texts",
           "defaultValue": "Menüyü kapat"
+        },
+        {
+          "name": "cartErrorMessage",
+          "displayName": "Genel Hata Mesajı",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Bir hata oluştu. Lütfen tekrar deneyin.",
+          "groupId": "cart-errors",
+          "description": "Kendi mesajı olmayan her sepet hatasında gösterilir"
+        },
+        {
+          "name": "cartMaxQuantityErrorText",
+          "displayName": "Maksimum Adet Hatası",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Bu üründen sepetinize daha fazla ekleyemezsiniz.",
+          "groupId": "cart-errors",
+          "description": "{max} sepet başına maksimum adetle değiştirilir (ürün sayfası ve kartlarda)"
+        },
+        {
+          "name": "cartMinQuantityErrorText",
+          "displayName": "Minimum Adet Hatası",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Bu üründen daha az adet satın alamazsınız.",
+          "groupId": "cart-errors",
+          "description": "{min} sepet başına minimum adetle değiştirilir (ürün sayfası ve kartlarda)"
+        },
+        {
+          "name": "cartLineLimitErrorText",
+          "displayName": "Sepet Satır Limiti Hatası",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Sepetinize daha fazla farklı ürün eklenemez.",
+          "groupId": "cart-errors"
+        },
+        {
+          "name": "cartProductUnavailableErrorText",
+          "displayName": "Ürün Satışta Değil Hatası",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Bu ürün şu anda satışta değil.",
+          "groupId": "cart-errors"
+        },
+        {
+          "name": "cartOutOfStockErrorText",
+          "displayName": "Stokta Yok Hatası",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Bu ürün stokta yok.",
+          "groupId": "cart-errors"
+        },
+        {
+          "name": "cartOptionsErrorText",
+          "displayName": "Ürün Seçenekleri Hatası",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Lütfen ürün seçeneklerini doldurun.",
+          "groupId": "cart-errors"
+        },
+        {
+          "name": "cartLoginRequiredErrorText",
+          "displayName": "Giriş Gerekli Hatası",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Devam etmek için lütfen giriş yapın.",
+          "groupId": "cart-errors"
+        },
+        {
+          "name": "cartAccountDisabledErrorText",
+          "displayName": "Hesap Devre Dışı Hatası",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Hesabınız devre dışı. Lütfen mağazayla iletişime geçin.",
+          "groupId": "cart-errors"
+        },
+        {
+          "name": "cartNotOpenErrorText",
+          "displayName": "Sepet Değişti Hatası",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Sepetiniz değişti. Sayfayı yenileyip tekrar deneyin.",
+          "groupId": "cart-errors",
+          "description": "Sepet bu arada kapandığında gösterilir (ör. başka sekmede sipariş verildi)"
+        },
+        {
+          "name": "cartInvalidEmailErrorText",
+          "displayName": "Geçersiz E-posta Hatası",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Hesabınızdaki e-posta adresi geçersiz. Lütfen hesap bilgilerinizi güncelleyin.",
+          "groupId": "cart-errors"
+        },
+        {
+          "name": "cartErrorCloseAriaLabel",
+          "displayName": "Hata Mesajı Kapat Aria Etiketi",
+          "type": "TEXT",
+          "required": false,
+          "defaultValue": "Kapat",
+          "groupId": "cart-errors"
         }
       ],
       "propGroups": [
@@ -731,6 +831,11 @@
             {
               "id": "cart-behavior",
               "name": "Davranış"
+            },
+            {
+              "id": "cart-errors",
+              "name": "Hata Mesajları",
+              "description": "Sepet işlemi başarısız olduğunda gösterilen mesajlar"
             }
           ]
         },

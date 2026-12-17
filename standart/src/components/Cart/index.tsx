@@ -21,6 +21,7 @@ import {
   Router,
   IkasOrderLineItem,
 } from "@ikas/bp-storefront";
+import { runCartOperation } from "../../utils/cartErrors";
 import { Props } from "./types";
 
 const QUANTITY_DEBOUNCE_MS = 400;
@@ -83,11 +84,11 @@ export function Cart({
     setItemPending(id, true);
     qtyTimersRef.current[id] = setTimeout(async () => {
       try {
-        if (nextQty <= 0) {
-          await removeItem(item);
-        } else {
-          await changeItemQuantity(item, nextQty);
-        }
+        // Cart lines carry no per-cart limits, so a MAX/MIN rejection shows a
+        // text without {max}/{min}, or the general one.
+        await runCartOperation(() =>
+          nextQty <= 0 ? removeItem(item) : changeItemQuantity(item, nextQty),
+        );
       } finally {
         setItemPending(id, false);
         delete qtyTimersRef.current[id];
@@ -113,7 +114,7 @@ export function Cart({
     if (pendingItems[item.id]) return;
     setItemPending(item.id, true);
     try {
-      await removeItem(item);
+      await runCartOperation(() => removeItem(item));
     } finally {
       setItemPending(item.id, false);
     }

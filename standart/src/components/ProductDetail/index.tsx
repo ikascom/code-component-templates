@@ -23,6 +23,7 @@ import ProductGallery from "../../sub-components/ProductGallery";
 import ProductVariants from "../../sub-components/ProductVariants";
 import ProductRating from "../../sub-components/ProductRating";
 import { Props } from "./types";
+import { getProductCartLimits, runCartOperation } from "../../utils/cartErrors";
 
 export function ProductDetail({
   product,
@@ -118,8 +119,11 @@ export function ProductDetail({
     if (!variant || isAdding || !canAdd) return;
     setIsAdding(true);
     try {
-      await addItemToCart(variant, product, quantity);
-      window.dispatchEvent(new Event("ikas:cart:open"));
+      const added = await runCartOperation(
+        () => addItemToCart(variant, product, quantity),
+        getProductCartLimits(product),
+      );
+      if (added) window.dispatchEvent(new Event("ikas:cart:open"));
     } finally {
       setIsAdding(false);
     }
@@ -129,8 +133,11 @@ export function ProductDetail({
     if (!variant || isBuyingNow || !canAdd) return;
     setIsBuyingNow(true);
     try {
-      await addItemToCart(variant, product, quantity);
-      Router.navigateToPage("CHECKOUT");
+      const added = await runCartOperation(
+        () => addItemToCart(variant, product, quantity),
+        getProductCartLimits(product),
+      );
+      if (added) Router.navigateToPage("CHECKOUT");
     } finally {
       setIsBuyingNow(false);
     }

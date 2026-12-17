@@ -55,6 +55,7 @@ export function AccountFavorites(props: Props) {
                   <ProductCard
                     product={product}
                     addToCartText={addToCartText}
+                    cartErrorTexts={props}
                     sizes="(max-width: 767px) calc(50vw - 36px), (max-width: 1023px) calc(33.3vw - 32px), calc(33.3vw - 48px)"
                     onFavoriteRemove={() =>
                       setFavorites((prev) =>

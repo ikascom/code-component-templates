@@ -114,6 +114,7 @@ export function ProductSlider(props: Props) {
                 <ProductCard
                   product={product}
                   addToCartText={addToCartText}
+                  cartErrorTexts={props}
                   addedToCartText={addedToCartText}
                   outOfStockText={outOfStockText}
                   goToProductText={goToProductText}
