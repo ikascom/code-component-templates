@@ -3,6 +3,7 @@
     "ikas-code-components": {
       "command": "npx",
       "args": [
+        "-c",
         "ikas-mcp"
       ]
     }
