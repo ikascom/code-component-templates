@@ -200,7 +200,6 @@ export function Navbar(props: Props) {
           totalText={totalText}
           freeShippingText={freeShippingText}
           emptyCartButtonText={emptyCartButtonText}
-          cartErrorTexts={props}
           imageAspectRatio={imageAspectRatio}
           imageObjectFit={imageObjectFit}
           onClose={() => setCartOpen(false)}
@@ -225,7 +224,6 @@ export function Navbar(props: Props) {
           viewAllText={viewAllText}
           emptyStateText={searchEmptyStateText}
           hideAddToCartButton={hideAddToCartButton}
-          cartErrorTexts={props}
           aspectRatio={imageAspectRatio}
           objectFit={imageObjectFit}
           onClose={() => setSearchOpen(false)}

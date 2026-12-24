@@ -18,7 +18,6 @@ import {
 } from "@ikas/bp-storefront";
 import type { SliderAspectRatio, SavingsBadgeStyle } from "../../global-types";
 import ProductRating from "../ProductRating";
-import { getProductCartLimits, runCartOperation } from "../../utils/cartErrors";
 
 interface Props {
   product: IkasProduct;
@@ -146,11 +145,8 @@ const ProductListCard = observer(function ProductListCard({
     if (!canAdd || isAdding) return;
     setIsAdding(true);
     try {
-      const added = await runCartOperation(
-        () => addSelectedtedVariantToCart(product, 1),
-        getProductCartLimits(product),
-      );
-      if (added) window.dispatchEvent(new Event("ikas:cart:open"));
+      await addSelectedtedVariantToCart(product, 1);
+      window.dispatchEvent(new Event("ikas:cart:open"));
     } finally {
       setIsAdding(false);
     }

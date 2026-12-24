@@ -16,7 +16,6 @@ import {
   getDefaultSrc,
   createMediaSrcset,
 } from "@ikas/bp-storefront";
-import { getProductCartLimits, runCartOperation } from "../../utils/cartErrors";
 
 interface Props {
   product: IkasProduct;
@@ -83,17 +82,14 @@ const FavoriteProductCard = observer(function FavoriteProductCard({
     }
     if (!canAdd || cartState !== "idle" || isSoldOut) return;
     setCartState("adding");
-    const added = await runCartOperation(
-      () => addSelectedtedVariantToCart(product, 1),
-      getProductCartLimits(product),
-    );
-    if (!added) {
+    try {
+      await addSelectedtedVariantToCart(product, 1);
+      setCartState("added");
+      onAddedToCart();
+      setTimeout(() => setCartState("idle"), 1600);
+    } catch {
       setCartState("idle");
-      return;
     }
-    setCartState("added");
-    onAddedToCart();
-    setTimeout(() => setCartState("idle"), 1600);
   };
 
   const cartLabel = hasMultipleVariants

@@ -1,7 +1,9 @@
 import {
   cartStore,
   hasCart,
+  removeItem,
   getIkasOrderTotalItemCount,
+  IkasOrderLineItem,
 } from "@ikas/bp-storefront";
 import { Props } from "./types";
 import PageLoader from "../../sub-components/PageLoader";
@@ -9,29 +11,31 @@ import CartItem from "../../sub-components/CartItem";
 import OrderSummary from "./components/OrderSummary";
 import EmptyState from "./components/EmptyState";
 
-export function CartPage(props: Props) {
-  const {
-    title = "Cart",
-    emptyCartText = "Your cart is empty",
-    subtotalLabel = "Subtotal",
-    totalLabel = "Total",
-    checkoutButtonText = "Complete Order",
-    itemsText = "product",
-    couponToggleText = "Use Gift Code!",
-    couponPlaceholder = "Enter coupon code",
-    couponApplyText = "Apply",
-    couponRemoveText = "Remove",
-    couponApplyingText = "Applying...",
-    orderSummaryTitle = "Order Summary",
-    continueShoppingText = "Start Shopping",
-  } = props;
-
+export function CartPage({
+  title = "Cart",
+  emptyCartText = "Your cart is empty",
+  subtotalLabel = "Subtotal",
+  totalLabel = "Total",
+  checkoutButtonText = "Complete Order",
+  itemsText = "product",
+  couponToggleText = "Use Gift Code!",
+  couponPlaceholder = "Enter coupon code",
+  couponApplyText = "Apply",
+  couponRemoveText = "Remove",
+  couponApplyingText = "Applying...",
+  orderSummaryTitle = "Order Summary",
+  continueShoppingText = "Start Shopping",
+}: Props) {
   const cart = cartStore.cart;
   const cartHasItems = hasCart(cartStore);
   const lineItems = (cart?.orderLineItems ?? []).filter(
     (item) => !item?.deleted,
   );
   const totalItemCount = cart ? getIkasOrderTotalItemCount(cart) : 0;
+
+  const handleRemove = async (item: IkasOrderLineItem) => {
+    await removeItem(item);
+  };
 
   // Gate the loader on the initial load, not on isCartLoading. The server renders before the cart
   // is loaded, so isCartInitialLoadFinished is false there and on the first client render alike:
@@ -77,7 +81,7 @@ export function CartPage(props: Props) {
                 <CartItem
                   key={item.id}
                   item={item}
-                  errorTexts={props}
+                  onRemove={handleRemove}
                   variant="page"
                 />
               ))}

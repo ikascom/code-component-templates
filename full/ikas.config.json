@@ -1567,98 +1567,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "errorMessage",
-          "displayName": "General Error Message",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "Failed to add product to cart",
-          "groupId": "cart-errors",
-          "description": "Shown for every cart error that has no message of its own"
-        },
-        {
-          "name": "maxQuantityErrorText",
-          "displayName": "Maximum Quantity Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "You can add at most {max} of this product to your cart",
-          "groupId": "cart-errors",
-          "description": "{max} is replaced with the maximum quantity per cart"
-        },
-        {
-          "name": "minQuantityErrorText",
-          "displayName": "Minimum Quantity Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "You must buy at least {min} of this product",
-          "groupId": "cart-errors",
-          "description": "{min} is replaced with the minimum quantity per cart"
-        },
-        {
-          "name": "cartLineLimitErrorText",
-          "displayName": "Cart Line Limit Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "No more different products can be added to your cart",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "productUnavailableErrorText",
-          "displayName": "Product Unavailable Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "This product is currently not for sale",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "outOfStockErrorText",
-          "displayName": "Out of Stock Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "This product is out of stock",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "optionSetErrorMessage",
-          "displayName": "Option Set Error Message",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "Please fill in the required options",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "loginRequiredErrorText",
-          "displayName": "Login Required Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "Please sign in to continue",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "accountDisabledErrorText",
-          "displayName": "Account Disabled Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "Your account is disabled. Please contact the store.",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "cartNotOpenErrorText",
-          "displayName": "Cart Changed Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "Your cart has changed. Refresh the page and try again.",
-          "groupId": "cart-errors",
-          "description": "Shown when the cart was closed meanwhile, e.g. ordered in another tab"
-        },
-        {
-          "name": "invalidEmailErrorText",
-          "displayName": "Invalid Email Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "The email address on your account is invalid. Please update your account details.",
-          "groupId": "cart-errors"
         }
       ],
       "propGroups": [
@@ -1676,11 +1584,6 @@
           "id": "appearance",
           "name": "Appearance",
           "description": "Column count, image settings, and card view preferences"
-        },
-        {
-          "id": "cart-errors",
-          "name": "Cart Error Messages",
-          "description": "Messages shown when a cart operation fails"
         }
       ]
     },
@@ -1991,98 +1894,6 @@
           "required": false,
           "groupId": "data",
           "defaultValue": false
-        },
-        {
-          "name": "errorMessage",
-          "displayName": "General Error Message",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "Failed to add product to cart",
-          "groupId": "cart-errors",
-          "description": "Shown for every cart error that has no message of its own"
-        },
-        {
-          "name": "maxQuantityErrorText",
-          "displayName": "Maximum Quantity Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "You can add at most {max} of this product to your cart",
-          "groupId": "cart-errors",
-          "description": "{max} is replaced with the maximum quantity per cart"
-        },
-        {
-          "name": "minQuantityErrorText",
-          "displayName": "Minimum Quantity Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "You must buy at least {min} of this product",
-          "groupId": "cart-errors",
-          "description": "{min} is replaced with the minimum quantity per cart"
-        },
-        {
-          "name": "cartLineLimitErrorText",
-          "displayName": "Cart Line Limit Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "No more different products can be added to your cart",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "productUnavailableErrorText",
-          "displayName": "Product Unavailable Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "This product is currently not for sale",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "outOfStockErrorText",
-          "displayName": "Out of Stock Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "This product is out of stock",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "optionSetErrorMessage",
-          "displayName": "Option Set Error Message",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "Please fill in the required options",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "loginRequiredErrorText",
-          "displayName": "Login Required Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "Please sign in to continue",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "accountDisabledErrorText",
-          "displayName": "Account Disabled Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "Your account is disabled. Please contact the store.",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "cartNotOpenErrorText",
-          "displayName": "Cart Changed Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "Your cart has changed. Refresh the page and try again.",
-          "groupId": "cart-errors",
-          "description": "Shown when the cart was closed meanwhile, e.g. ordered in another tab"
-        },
-        {
-          "name": "invalidEmailErrorText",
-          "displayName": "Invalid Email Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "The email address on your account is invalid. Please update your account details.",
-          "groupId": "cart-errors"
         }
       ],
       "propGroups": [
@@ -2122,11 +1933,6 @@
           "id": "texts",
           "name": "Texts",
           "description": "Button labels, empty state messages, and UI texts"
-        },
-        {
-          "id": "cart-errors",
-          "name": "Cart Error Messages",
-          "description": "Messages shown when a cart operation fails"
         }
       ]
     },
@@ -2471,98 +2277,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "errorMessage",
-          "displayName": "General Error Message",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "Failed to add product to cart",
-          "groupId": "cart-errors",
-          "description": "Shown for every cart error that has no message of its own"
-        },
-        {
-          "name": "maxQuantityErrorText",
-          "displayName": "Maximum Quantity Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "You can add at most {max} of this product to your cart",
-          "groupId": "cart-errors",
-          "description": "{max} is replaced with the maximum quantity per cart"
-        },
-        {
-          "name": "minQuantityErrorText",
-          "displayName": "Minimum Quantity Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "You must buy at least {min} of this product",
-          "groupId": "cart-errors",
-          "description": "{min} is replaced with the minimum quantity per cart"
-        },
-        {
-          "name": "cartLineLimitErrorText",
-          "displayName": "Cart Line Limit Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "No more different products can be added to your cart",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "productUnavailableErrorText",
-          "displayName": "Product Unavailable Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "This product is currently not for sale",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "outOfStockErrorText",
-          "displayName": "Out of Stock Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "This product is out of stock",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "optionSetErrorMessage",
-          "displayName": "Option Set Error Message",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "Please fill in the required options",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "loginRequiredErrorText",
-          "displayName": "Login Required Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "Please sign in to continue",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "accountDisabledErrorText",
-          "displayName": "Account Disabled Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "Your account is disabled. Please contact the store.",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "cartNotOpenErrorText",
-          "displayName": "Cart Changed Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "Your cart has changed. Refresh the page and try again.",
-          "groupId": "cart-errors",
-          "description": "Shown when the cart was closed meanwhile, e.g. ordered in another tab"
-        },
-        {
-          "name": "invalidEmailErrorText",
-          "displayName": "Invalid Email Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "The email address on your account is invalid. Please update your account details.",
-          "groupId": "cart-errors"
         }
       ],
       "propGroups": [
@@ -2570,11 +2284,6 @@
           "id": "texts",
           "name": "Texts",
           "description": "All texts shown in the component"
-        },
-        {
-          "id": "cart-errors",
-          "name": "Cart Error Messages",
-          "description": "Messages shown when a cart operation fails"
         }
       ]
     },
@@ -2975,98 +2684,6 @@
           "required": false,
           "defaultValue": "Search for products...",
           "groupId": "texts"
-        },
-        {
-          "name": "errorMessage",
-          "displayName": "General Error Message",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "Something went wrong. Please try again.",
-          "groupId": "cart-errors",
-          "description": "Shown for every cart error that has no message of its own"
-        },
-        {
-          "name": "maxQuantityErrorText",
-          "displayName": "Maximum Quantity Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "You can add at most {max} of this product to your cart",
-          "groupId": "cart-errors",
-          "description": "{max} is replaced with the maximum quantity per cart"
-        },
-        {
-          "name": "minQuantityErrorText",
-          "displayName": "Minimum Quantity Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "You must buy at least {min} of this product",
-          "groupId": "cart-errors",
-          "description": "{min} is replaced with the minimum quantity per cart"
-        },
-        {
-          "name": "cartLineLimitErrorText",
-          "displayName": "Cart Line Limit Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "No more different products can be added to your cart",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "productUnavailableErrorText",
-          "displayName": "Product Unavailable Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "This product is currently not for sale",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "outOfStockErrorText",
-          "displayName": "Out of Stock Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "This product is out of stock",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "optionSetErrorMessage",
-          "displayName": "Option Set Error Message",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "Please fill in the required options",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "loginRequiredErrorText",
-          "displayName": "Login Required Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "Please sign in to continue",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "accountDisabledErrorText",
-          "displayName": "Account Disabled Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "Your account is disabled. Please contact the store.",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "cartNotOpenErrorText",
-          "displayName": "Cart Changed Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "Your cart has changed. Refresh the page and try again.",
-          "groupId": "cart-errors",
-          "description": "Shown when the cart was closed meanwhile, e.g. ordered in another tab"
-        },
-        {
-          "name": "invalidEmailErrorText",
-          "displayName": "Invalid Email Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "The email address on your account is invalid. Please update your account details.",
-          "groupId": "cart-errors"
         }
       ],
       "propGroups": [
@@ -3133,11 +2750,6 @@
           "id": "appearance",
           "name": "Appearance",
           "description": "Background and border colors"
-        },
-        {
-          "id": "cart-errors",
-          "name": "Cart Error Messages",
-          "description": "Messages shown when a cart operation fails"
         }
       ]
     },
@@ -4176,81 +3788,6 @@
           "required": false,
           "defaultValue": "Updating...",
           "groupId": "texts"
-        },
-        {
-          "name": "maxQuantityErrorText",
-          "displayName": "Maximum Quantity Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "You can add at most {max} of this product to your cart",
-          "groupId": "cart-errors",
-          "description": "{max} is replaced with the maximum quantity per cart"
-        },
-        {
-          "name": "minQuantityErrorText",
-          "displayName": "Minimum Quantity Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "You must buy at least {min} of this product",
-          "groupId": "cart-errors",
-          "description": "{min} is replaced with the minimum quantity per cart"
-        },
-        {
-          "name": "cartLineLimitErrorText",
-          "displayName": "Cart Line Limit Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "No more different products can be added to your cart",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "productUnavailableErrorText",
-          "displayName": "Product Unavailable Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "This product is currently not for sale",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "outOfStockErrorText",
-          "displayName": "Out of Stock Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "This product is out of stock",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "loginRequiredErrorText",
-          "displayName": "Login Required Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "Please sign in to continue",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "accountDisabledErrorText",
-          "displayName": "Account Disabled Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "Your account is disabled. Please contact the store.",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "cartNotOpenErrorText",
-          "displayName": "Cart Changed Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "Your cart has changed. Refresh the page and try again.",
-          "groupId": "cart-errors",
-          "description": "Shown when the cart was closed meanwhile, e.g. ordered in another tab"
-        },
-        {
-          "name": "invalidEmailErrorText",
-          "displayName": "Invalid Email Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "The email address on your account is invalid. Please update your account details.",
-          "groupId": "cart-errors"
         }
       ],
       "propGroups": [
@@ -4280,11 +3817,6 @@
           "id": "settings",
           "name": "Settings",
           "description": "Settings that control component behavior"
-        },
-        {
-          "id": "cart-errors",
-          "name": "Cart Error Messages",
-          "description": "Messages shown when a cart operation fails"
         }
       ]
     },
@@ -5291,98 +4823,6 @@
           "required": false,
           "groupId": "page",
           "defaultValue": "Start Shopping"
-        },
-        {
-          "name": "errorMessage",
-          "displayName": "General Error Message",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "Something went wrong. Please try again.",
-          "groupId": "cart-errors",
-          "description": "Shown for every cart error that has no message of its own"
-        },
-        {
-          "name": "maxQuantityErrorText",
-          "displayName": "Maximum Quantity Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "You can add at most {max} of this product to your cart",
-          "groupId": "cart-errors",
-          "description": "{max} is replaced with the maximum quantity per cart"
-        },
-        {
-          "name": "minQuantityErrorText",
-          "displayName": "Minimum Quantity Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "You must buy at least {min} of this product",
-          "groupId": "cart-errors",
-          "description": "{min} is replaced with the minimum quantity per cart"
-        },
-        {
-          "name": "cartLineLimitErrorText",
-          "displayName": "Cart Line Limit Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "No more different products can be added to your cart",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "productUnavailableErrorText",
-          "displayName": "Product Unavailable Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "This product is currently not for sale",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "outOfStockErrorText",
-          "displayName": "Out of Stock Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "This product is out of stock",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "optionSetErrorMessage",
-          "displayName": "Option Set Error Message",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "Please fill in the required options",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "loginRequiredErrorText",
-          "displayName": "Login Required Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "Please sign in to continue",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "accountDisabledErrorText",
-          "displayName": "Account Disabled Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "Your account is disabled. Please contact the store.",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "cartNotOpenErrorText",
-          "displayName": "Cart Changed Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "Your cart has changed. Refresh the page and try again.",
-          "groupId": "cart-errors",
-          "description": "Shown when the cart was closed meanwhile, e.g. ordered in another tab"
-        },
-        {
-          "name": "invalidEmailErrorText",
-          "displayName": "Invalid Email Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "The email address on your account is invalid. Please update your account details.",
-          "groupId": "cart-errors"
         }
       ],
       "propGroups": [
@@ -5400,11 +4840,6 @@
           "id": "coupon",
           "name": "Coupon Code",
           "description": "Coupon code toggle, input field, and button texts"
-        },
-        {
-          "id": "cart-errors",
-          "name": "Cart Error Messages",
-          "description": "Messages shown when a cart operation fails"
         }
       ]
     },
@@ -5573,81 +5008,6 @@
           "required": false,
           "defaultValue": "Please fill in the required options",
           "groupId": "texts"
-        },
-        {
-          "name": "maxQuantityErrorText",
-          "displayName": "Maximum Quantity Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "You can add at most {max} of this product to your cart",
-          "groupId": "cart-errors",
-          "description": "{max} is replaced with the maximum quantity per cart"
-        },
-        {
-          "name": "minQuantityErrorText",
-          "displayName": "Minimum Quantity Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "You must buy at least {min} of this product",
-          "groupId": "cart-errors",
-          "description": "{min} is replaced with the minimum quantity per cart"
-        },
-        {
-          "name": "cartLineLimitErrorText",
-          "displayName": "Cart Line Limit Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "No more different products can be added to your cart",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "productUnavailableErrorText",
-          "displayName": "Product Unavailable Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "This product is currently not for sale",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "outOfStockErrorText",
-          "displayName": "Out of Stock Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "This product is out of stock",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "loginRequiredErrorText",
-          "displayName": "Login Required Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "Please sign in to continue",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "accountDisabledErrorText",
-          "displayName": "Account Disabled Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "Your account is disabled. Please contact the store.",
-          "groupId": "cart-errors"
-        },
-        {
-          "name": "cartNotOpenErrorText",
-          "displayName": "Cart Changed Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "Your cart has changed. Refresh the page and try again.",
-          "groupId": "cart-errors",
-          "description": "Shown when the cart was closed meanwhile, e.g. ordered in another tab"
-        },
-        {
-          "name": "invalidEmailErrorText",
-          "displayName": "Invalid Email Error",
-          "type": "TEXT",
-          "required": false,
-          "defaultValue": "The email address on your account is invalid. Please update your account details.",
-          "groupId": "cart-errors"
         }
       ],
       "propGroups": [
@@ -5682,11 +5042,6 @@
               "description": "Margin settings for desktop devices"
             }
           ]
-        },
-        {
-          "id": "cart-errors",
-          "name": "Cart Error Messages",
-          "description": "Messages shown when a cart operation fails"
         }
       ]
     },

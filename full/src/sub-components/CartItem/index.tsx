@@ -10,9 +10,7 @@ import {
   getDefaultSrc,
   createMediaSrcset,
   changeItemQuantity,
-  removeItem,
   IkasOrderLineItem,
-  IkasCartOperationResult,
   getOrderLineItemFormattedOverridenPriceWithQuantity,
   hasOrderLineItemDiscount,
   getOrderLineItemOverridenPriceWithQuantity,
@@ -22,13 +20,11 @@ import {
 import { resolveAspectRatio, resolveObjectFit } from "../../utils/media";
 import { cx } from "../../utils/cx";
 import { useCartLineLimits } from "../../utils/cartLineLimits";
-import { showCartError } from "../../utils/cartErrors";
-import type { CartErrorTexts } from "../../utils/cartErrors";
 import type { AspectRatio, ObjectFit } from "../../global-types";
 
 interface CartItemProps {
   item: IkasOrderLineItem;
-  errorTexts: CartErrorTexts;
+  onRemove: (item: IkasOrderLineItem) => void;
   variant?: "sidebar" | "page";
   aspectRatio?: AspectRatio;
   objectFit?: ObjectFit;
@@ -37,7 +33,7 @@ interface CartItemProps {
 
 const CartItem = observer(function CartItem({
   item,
-  errorTexts,
+  onRemove,
   variant = "sidebar",
   aspectRatio,
   objectFit,
@@ -48,22 +44,6 @@ const CartItem = observer(function CartItem({
   // The line's IkasOrderLineVariant carries no salesChannels, so the per-cart
   // quantity limits come from a batched product fetch shared across all lines.
   const limits = useCartLineLimits(item.variant?.productId);
-
-  // The stepper limits cover one line, the API counts every line of the product
-  // together, so a change (or a removal) can still be rejected.
-  const runCartOperation = async (
-    operation: () => Promise<IkasCartOperationResult>,
-  ) => {
-    try {
-      const result = await operation();
-      if (!result.success) showCartError(result, errorTexts, limits);
-    } catch {
-      showCartError(undefined, errorTexts);
-    }
-  };
-  const handleQuantityChange = (quantity: number) =>
-    runCartOperation(() => changeItemQuantity(item, quantity));
-  const handleRemove = () => runCartOperation(() => removeItem(item));
 
   // Lines a campaign added automatically (e.g. a "buy 1 get 1" gift) cannot be
   // edited or removed on their own, so render them read-only with a badge.
@@ -161,7 +141,7 @@ const CartItem = observer(function CartItem({
             {!isAutoCreated && (
               <button
                 className="kombos-cart-item__remove"
-                onClick={handleRemove}
+                onClick={() => onRemove(item)}
                 aria-label="Remove"
               >
                 <TrashSVG />
@@ -207,7 +187,7 @@ const CartItem = observer(function CartItem({
                 value={item.quantity}
                 min={limits?.min ?? 1}
                 max={limits?.max}
-                onChange={handleQuantityChange}
+                onChange={(qty) => changeItemQuantity(item, qty)}
               />
             )}
             <div className="kombos-cart-item__prices">
@@ -256,11 +236,11 @@ const CartItem = observer(function CartItem({
                     value={item.quantity}
                     min={limits?.min ?? 1}
                     max={limits?.max}
-                    onChange={handleQuantityChange}
+                    onChange={(qty) => changeItemQuantity(item, qty)}
                   />
                   <button
                     className="kombos-cart-item__remove"
-                    onClick={handleRemove}
+                    onClick={() => onRemove(item)}
                     aria-label="Remove"
                   >
                     <TrashSVG />

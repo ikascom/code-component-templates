@@ -15,9 +15,6 @@ import {
 } from "@ikas/bp-storefront";
 import { validateOptionSet } from "../../../../utils/optionSet";
 import { showToast } from "../../../../utils/toast";
-import { getProductCartLimits } from "../../../../utils/cartLimits";
-import { showCartError } from "../../../../utils/cartErrors";
-import type { CartErrorTexts } from "../../../../utils/cartErrors";
 import { observer } from "@ikas/component-utils";
 import Button from "../../../../sub-components/Button";
 import Tag from "../../../../sub-components/Tag";
@@ -34,7 +31,6 @@ interface Props {
   addToCartTogetherText: string;
   errorMessage: string;
   optionSetErrorMessage: string;
-  cartErrorTexts: CartErrorTexts;
 }
 
 const OfferSummary = observer(function OfferSummary({
@@ -47,7 +43,6 @@ const OfferSummary = observer(function OfferSummary({
   addToCartTogetherText,
   errorMessage,
   optionSetErrorMessage,
-  cartErrorTexts,
 }: Props) {
   const [isAdding, setIsAdding] = useState(false);
 
@@ -103,7 +98,7 @@ const OfferSummary = observer(function OfferSummary({
             window.dispatchEvent(new CustomEvent("ikas:reset-option-state"));
             window.dispatchEvent(new CustomEvent("ikas:open-cart-sidebar"));
           } else {
-            showCartError(result, cartErrorTexts, getProductCartLimits(product));
+            showToast(errorMessage, "error");
           }
           return;
         }
@@ -117,10 +112,8 @@ const OfferSummary = observer(function OfferSummary({
         window.dispatchEvent(new CustomEvent("ikas:reset-option-state"));
         window.dispatchEvent(new CustomEvent("ikas:open-cart-sidebar"));
       } else {
-        showCartError(result, cartErrorTexts, getProductCartLimits(product));
+        showToast(errorMessage, "error");
       }
-    } catch {
-      showCartError(undefined, cartErrorTexts);
     } finally {
       setIsAdding(false);
     }

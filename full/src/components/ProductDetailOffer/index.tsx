@@ -16,28 +16,26 @@ import OfferCard from "./components/OfferCard";
 import OfferSummary from "./components/OfferSummary";
 import { NoProductSVG } from "../../sub-components/icons";
 
-export function ProductDetailOffer(props: Props) {
-  const {
-    product,
-    compactView = false,
-    preselectOffers = false,
-    addToCartTogetherText = "Add Together to Cart",
-    addingToCartText = "Adding...",
-    offerInfoText = "Add selected products together to your cart and enjoy the discount.",
-    totalText = "Total",
-    advantageousTotalText = "Discounted Total",
-    outOfStockText = "Sold Out",
-    imageAspectRatio,
-    imageObjectFit,
-    addedToCartBannerText = "Added to cart",
-    errorMessage = "Failed to add product to cart",
-    optionSetErrorMessage = "Please fill in the required options",
-    mobileMarginTop,
-    mobileMarginBottom,
-    desktopMarginTop,
-    desktopMarginBottom,
-  } = props;
-
+export function ProductDetailOffer({
+  product,
+  compactView = false,
+  preselectOffers = false,
+  addToCartTogetherText = "Add Together to Cart",
+  addingToCartText = "Adding...",
+  offerInfoText = "Add selected products together to your cart and enjoy the discount.",
+  totalText = "Total",
+  advantageousTotalText = "Discounted Total",
+  outOfStockText = "Sold Out",
+  imageAspectRatio,
+  imageObjectFit,
+  addedToCartBannerText = "Added to cart",
+  errorMessage = "Failed to add product to cart",
+  optionSetErrorMessage = "Please fill in the required options",
+  mobileMarginTop,
+  mobileMarginBottom,
+  desktopMarginTop,
+  desktopMarginBottom,
+}: Props) {
   useEffect(() => {
     product?.offers?.forEach((offer) => {
       if (preselectOffers) {
@@ -81,7 +79,6 @@ export function ProductDetailOffer(props: Props) {
       addToCartTogetherText={addToCartTogetherText}
       errorMessage={errorMessage}
       optionSetErrorMessage={optionSetErrorMessage}
-      cartErrorTexts={props}
     />
   );
 

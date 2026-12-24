@@ -13,13 +13,6 @@ import MobileDrawer from "../../sub-components/MobileDrawer";
 import SearchModal from "../../sub-components/SearchModal";
 import CartDrawer from "../../sub-components/CartDrawer";
 import AnnouncementBar from "../../sub-components/AnnouncementBar";
-import {
-  CART_ERROR_EVENT,
-  getCartErrorMessage,
-  type CartErrorEventDetail,
-} from "../../utils/cartErrors";
-
-const CART_ERROR_TOAST_MS = 4000;
 
 const DEMO_NAV = [
   {
@@ -58,79 +51,77 @@ const DEMO_NAV = [
   },
 ];
 
-export function Header(props: Props) {
-  const {
-    logoText = "Congara",
-    logoPosition = "left",
-    logoImage,
-    logoImageTransparent,
-    navLinks,
-    showSearch = true,
-    showAccount = true,
-    showCart = true,
-    transparentOnHero = false,
-    backgroundColor,
-    searchPlaceholder = "Search products...",
-    mobileSearchLabel = "Search",
-    mobileAccountLabel = "My Account",
-    mobileSignInLabel = "Sign In",
-    mobileCartLabel = "Cart",
-    popularTermsLabel = "Popular Searches",
-    popularTerms = "moisturizer, vitamin c, sunscreen, retinol, lip oil, cleanser",
-    popularProductsLabel = "Popular Products",
-    popularProducts,
-    noResultsText = "No results found",
-    noResultsSubText = "Try a different keyword or browse our collections.",
-    seeAllResultsText = "See all results for \"{query}\"",
-    closeButtonAriaLabel = "Close search",
-    searchModalAriaLabel = "Site search",
-    clearInputAriaLabel = "Clear search input",
-    variantCountLabel = "varyant",
-    cartDrawerTitle = "Your Cart",
-    cartDrawerAriaLabel = "Shopping cart",
-    cartCloseButtonAriaLabel = "Close cart",
-    cartRemoveItemAriaLabel = "Remove item",
-    cartDecreaseQuantityAriaLabel = "Decrease quantity",
-    cartIncreaseQuantityAriaLabel = "Increase quantity",
-    cartEmptyTitle = "Your cart is empty",
-    cartEmptySubText = "Add something beautiful to get started.",
-    cartEmptyButton,
-    cartSubtotalLabel = "Subtotal",
-    cartTotalLabel = "Total",
-    cartShippingNoteText = "Shipping calculated at checkout",
-    cartShowShippingNote = true,
-    cartCheckoutButtonText = "Proceed to Checkout",
-    cartCheckoutButtonAriaLabel = "Proceed to checkout",
-    cartContinueShoppingText = "Continue Shopping",
-    cartRemoveOnZero = true,
-    announcement1Text = "",
-    announcement1Link,
-    announcement1BackgroundColor = "#1C1917",
-    announcement1TextColor = "#FFFFFF",
-    announcement2Text = "",
-    announcement2Link,
-    announcement2BackgroundColor = "#1C1917",
-    announcement2TextColor = "#FFFFFF",
-    announcementAutoPlay = true,
-    announcementAutoPlayInterval = 4000,
-    announcementPrevAriaLabel = "Previous announcement",
-    announcementNextAriaLabel = "Next announcement",
-    announcementBarAriaLabel = "Announcements",
-    siteActionsAriaLabel = "Site actions",
-    openSearchAriaLabel = "Open search",
-    accountAriaLabel = "My account",
-    signInAriaLabel = "Sign in",
-    cartIconAriaLabel = "Shopping cart",
-    cartItemsSuffix = "items",
-    mainNavAriaLabel = "Main navigation",
-    mainNavLeftAriaLabel = "Main navigation left",
-    mainNavRightAriaLabel = "Main navigation right",
-    logoLinkAriaLabel = "Go to homepage",
-    openMenuAriaLabel = "Open navigation menu",
-    mobileDrawerAriaLabel = "Mobile navigation",
-    mobileDrawerCloseAriaLabel = "Close navigation menu",
-    cartErrorCloseAriaLabel = "Close",
-  } = props;
+export function Header({
+  logoText = "Congara",
+  logoPosition = "left",
+  logoImage,
+  logoImageTransparent,
+  navLinks,
+  showSearch = true,
+  showAccount = true,
+  showCart = true,
+  transparentOnHero = false,
+  backgroundColor,
+  searchPlaceholder = "Search products...",
+  mobileSearchLabel = "Search",
+  mobileAccountLabel = "My Account",
+  mobileSignInLabel = "Sign In",
+  mobileCartLabel = "Cart",
+  popularTermsLabel = "Popular Searches",
+  popularTerms = "moisturizer, vitamin c, sunscreen, retinol, lip oil, cleanser",
+  popularProductsLabel = "Popular Products",
+  popularProducts,
+  noResultsText = "No results found",
+  noResultsSubText = "Try a different keyword or browse our collections.",
+  seeAllResultsText = "See all results for \"{query}\"",
+  closeButtonAriaLabel = "Close search",
+  searchModalAriaLabel = "Site search",
+  clearInputAriaLabel = "Clear search input",
+  variantCountLabel = "varyant",
+  cartDrawerTitle = "Your Cart",
+  cartDrawerAriaLabel = "Shopping cart",
+  cartCloseButtonAriaLabel = "Close cart",
+  cartRemoveItemAriaLabel = "Remove item",
+  cartDecreaseQuantityAriaLabel = "Decrease quantity",
+  cartIncreaseQuantityAriaLabel = "Increase quantity",
+  cartEmptyTitle = "Your cart is empty",
+  cartEmptySubText = "Add something beautiful to get started.",
+  cartEmptyButton,
+  cartSubtotalLabel = "Subtotal",
+  cartTotalLabel = "Total",
+  cartShippingNoteText = "Shipping calculated at checkout",
+  cartShowShippingNote = true,
+  cartCheckoutButtonText = "Proceed to Checkout",
+  cartCheckoutButtonAriaLabel = "Proceed to checkout",
+  cartContinueShoppingText = "Continue Shopping",
+  cartRemoveOnZero = true,
+  announcement1Text = "",
+  announcement1Link,
+  announcement1BackgroundColor = "#1C1917",
+  announcement1TextColor = "#FFFFFF",
+  announcement2Text = "",
+  announcement2Link,
+  announcement2BackgroundColor = "#1C1917",
+  announcement2TextColor = "#FFFFFF",
+  announcementAutoPlay = true,
+  announcementAutoPlayInterval = 4000,
+  announcementPrevAriaLabel = "Previous announcement",
+  announcementNextAriaLabel = "Next announcement",
+  announcementBarAriaLabel = "Announcements",
+  siteActionsAriaLabel = "Site actions",
+  openSearchAriaLabel = "Open search",
+  accountAriaLabel = "My account",
+  signInAriaLabel = "Sign in",
+  cartIconAriaLabel = "Shopping cart",
+  cartItemsSuffix = "items",
+  mainNavAriaLabel = "Main navigation",
+  mainNavLeftAriaLabel = "Main navigation left",
+  mainNavRightAriaLabel = "Main navigation right",
+  logoLinkAriaLabel = "Go to homepage",
+  openMenuAriaLabel = "Open navigation menu",
+  mobileDrawerAriaLabel = "Mobile navigation",
+  mobileDrawerCloseAriaLabel = "Close navigation menu",
+}: Props) {
   const [solid, setSolid] = useState(!transparentOnHero);
   const [searchOpen, setSearchOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -221,28 +212,6 @@ export function Header(props: Props) {
     const handler = () => setCartOpen(true);
     window.addEventListener("ikas:cart:open", handler);
     return () => window.removeEventListener("ikas:cart:open", handler);
-  }, []);
-
-  // Every component that changes the cart reports failures here, so the cart
-  // error texts live in one place ("Sepet Çekmecesi > Hata Mesajları").
-  const [cartError, setCartError] = useState<string | null>(null);
-  const propsRef = useRef(props);
-  propsRef.current = props;
-  useEffect(() => {
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const handler = (e: Event) => {
-      const { result, limits } = (e as CustomEvent<CartErrorEventDetail>).detail ?? {};
-      const message = getCartErrorMessage(result, propsRef.current, limits);
-      if (!message) return;
-      setCartError(message);
-      if (timer) clearTimeout(timer);
-      timer = setTimeout(() => setCartError(null), CART_ERROR_TOAST_MS);
-    };
-    window.addEventListener(CART_ERROR_EVENT, handler);
-    return () => {
-      window.removeEventListener(CART_ERROR_EVENT, handler);
-      if (timer) clearTimeout(timer);
-    };
   }, []);
 
   const handleCartIconClick = () => {
@@ -499,20 +468,6 @@ export function Header(props: Props) {
         continueShoppingText={cartContinueShoppingText}
         removeOnZero={cartRemoveOnZero}
       />
-
-      {cartError && (
-        <div class="cart-error-toast" role="alert">
-          <span class="cart-error-toast__text">{cartError}</span>
-          <button
-            type="button"
-            class="cart-error-toast__close"
-            aria-label={cartErrorCloseAriaLabel}
-            onClick={() => setCartError(null)}
-          >
-            ×
-          </button>
-        </div>
-      )}
     </>
   );
 }

@@ -19,7 +19,6 @@ import { cx } from "../../../../utils/cx";
 import { MagnifyingGlass1SVG, XSVG } from "../../../../sub-components/icons";
 import SpinnerIcon from "../../../../sub-components/SpinnerIcon";
 import ProductCard from "../../../../sub-components/ProductCard";
-import type { CartErrorTexts } from "../../../../utils/cartErrors";
 import Button from "../../../../sub-components/Button";
 import Input from "../../../../sub-components/Input";
 import type { AspectRatio, ObjectFit } from "../../../../global-types";
@@ -43,7 +42,6 @@ interface Props {
   viewAllText: string;
   emptyStateText: string;
   hideAddToCartButton?: boolean;
-  cartErrorTexts: CartErrorTexts;
   components?: any;
   parentProps?: Record<string, any>;
   aspectRatio?: AspectRatio;
@@ -67,7 +65,6 @@ const SearchModal = observer(function SearchModal({
   viewAllText,
   emptyStateText,
   hideAddToCartButton,
-  cartErrorTexts,
   aspectRatio,
   objectFit,
   onClose,
@@ -295,7 +292,6 @@ const SearchModal = observer(function SearchModal({
                     <ProductCard
                       product={product}
                       addToCartText={addToCartText}
-                      cartErrorTexts={cartErrorTexts}
                       addedToCartText={addedToCartText}
                       outOfStockText={outOfStockText}
                       goToProductText={goToProductText}

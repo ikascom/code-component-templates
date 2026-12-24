@@ -24,9 +24,7 @@ import Button from "../Button";
 import SpinnerIcon from "../SpinnerIcon";
 import Tag from "../Tag";
 import { resolveAspectRatio, resolveObjectFit } from "../../utils/media";
-import { getProductCartLimits } from "../../utils/cartLimits";
-import { showCartError } from "../../utils/cartErrors";
-import type { CartErrorTexts } from "../../utils/cartErrors";
+import { showToast } from "../../utils/toast";
 import type { AspectRatio, ObjectFit } from "../../global-types";
 
 interface Props {
@@ -43,7 +41,7 @@ interface Props {
   dataPage?: number;
   sizes?: string;
   openCartOnAdd?: boolean;
-  cartErrorTexts: CartErrorTexts;
+  errorMessage?: string;
   onFavoriteRemove?: () => void;
   priority?: boolean;
 }
@@ -62,7 +60,7 @@ const ProductCard = observer(function ProductCard({
   dataPage,
   sizes = "(max-width: 767px) calc(50vw - 24px), (max-width: 1023px) calc(50vw - 44px), 300px",
   openCartOnAdd = true,
-  cartErrorTexts,
+  errorMessage = "Failed to add product to cart",
   onFavoriteRemove,
   priority = false,
 }: Props) {
@@ -128,15 +126,13 @@ const ProductCard = observer(function ProductCard({
         }
         setCartState("added");
       } else {
-        setCartState("idle");
-        showCartError(result, cartErrorTexts, getProductCartLimits(product));
-        return;
+        showToast(errorMessage, "error");
       }
 
       timerRef.current = setTimeout(() => setCartState("idle"), 2000);
     } catch {
       setCartState("idle");
-      showCartError(undefined, cartErrorTexts);
+      showToast(errorMessage, "error");
     }
   };
 
