@@ -18,23 +18,26 @@ import PayWithIkas from "./components/PayWithIkas";
 import { isBundleOutOfStock } from "../../utils/bundle";
 import { validateOptionSet } from "../../utils/optionSet";
 import { getProductCartLimits } from "../../utils/cartLimits";
+import { showCartError } from "../../utils/cartErrors";
 import { showToast } from "../../utils/toast";
 
-export function ProductDetailAddToCart({
-  product,
-  addToCartButtonText = "Add to Cart",
-  addingToCartText = "Adding...",
-  outOfStockText = "Sold Out",
-  errorMessage = "Failed to add product to cart",
-  optionSetErrorMessage = "Please fill in the required options",
-  updateCartButtonText = "Update",
-  updatingCartText = "Updating...",
-  hideQuantityInput = false,
-  mobileMarginTop,
-  mobileMarginBottom,
-  desktopMarginTop,
-  desktopMarginBottom,
-}: Props) {
+export function ProductDetailAddToCart(props: Props) {
+  const {
+    product,
+    addToCartButtonText = "Add to Cart",
+    addingToCartText = "Adding...",
+    outOfStockText = "Sold Out",
+    errorMessage = "Failed to add product to cart",
+    optionSetErrorMessage = "Please fill in the required options",
+    updateCartButtonText = "Update",
+    updatingCartText = "Updating...",
+    hideQuantityInput = false,
+    mobileMarginTop,
+    mobileMarginBottom,
+    desktopMarginTop,
+    desktopMarginBottom,
+  } = props;
+
   const [quantity, setQuantity] = useState(1);
   const [isAddingToCart, setIsAddingToCart] = useState(false);
 
@@ -66,7 +69,7 @@ export function ProductDetailAddToCart({
 
   const isDisabled = isOutOfStock || isAddingToCart;
 
-  const { min: minQuantity, max: maxQuantity } = getProductCartLimits(product);
+  const limits = getProductCartLimits(product);
 
   const payWithIkasUrl = IkasStorefrontConfig.getPayWithIkasUrl();
   const routing = IkasStorefrontConfig.getCurrentRouting();
@@ -98,8 +101,10 @@ export function ProductDetailAddToCart({
         window.dispatchEvent(new CustomEvent("ikas:reset-option-state"));
         window.dispatchEvent(new CustomEvent("ikas:open-cart-sidebar"));
       } else {
-        showToast(errorMessage, "error");
+        showCartError(result, props, limits);
       }
+    } catch {
+      showCartError(undefined, props);
     } finally {
       setIsAddingToCart(false);
     }
@@ -131,8 +136,8 @@ export function ProductDetailAddToCart({
           <QuantitySelector
             value={quantity}
             onChange={setQuantity}
-            min={minQuantity}
-            max={maxQuantity}
+            min={limits.min}
+            max={limits.max}
           />
         )}
         <Button

@@ -15,13 +15,12 @@ import {
   getIkasOrderFormattedTotalFinalPrice,
   getOrderAdjustmentDisplayName,
   getOrderAdjustmentFormattedAmount,
-  removeItem,
   getCheckoutUrlFromCartStore,
-  IkasOrderLineItem,
   Router,
   withRoutePrefix,
 } from "@ikas/bp-storefront";
 import type { AspectRatio, ObjectFit } from "../../../../global-types";
+import type { CartErrorTexts } from "../../../../utils/cartErrors";
 import CartItem from "../../../../sub-components/CartItem";
 
 interface Props {
@@ -32,6 +31,7 @@ interface Props {
   totalText: string;
   freeShippingText: string;
   emptyCartButtonText: string;
+  cartErrorTexts: CartErrorTexts;
   imageAspectRatio?: AspectRatio;
   imageObjectFit?: ObjectFit;
   onClose: () => void;
@@ -45,6 +45,7 @@ const CartSidebar = observer(function CartSidebar({
   totalText,
   freeShippingText,
   emptyCartButtonText,
+  cartErrorTexts,
   imageAspectRatio,
   imageObjectFit,
   onClose,
@@ -68,10 +69,6 @@ const CartSidebar = observer(function CartSidebar({
   const itemCount = cart ? getIkasOrderTotalItemCount(cart) : 0;
   const lineItems = cart?.orderLineItems ?? [];
   const adjustments = cart?.orderAdjustments ?? [];
-
-  const handleRemove = async (item: IkasOrderLineItem) => {
-    await removeItem(item);
-  };
 
   return (
     <div
@@ -131,7 +128,7 @@ const CartSidebar = observer(function CartSidebar({
               <CartItem
                 key={item.id}
                 item={item}
-                onRemove={handleRemove}
+                errorTexts={cartErrorTexts}
                 aspectRatio={imageAspectRatio}
                 objectFit={imageObjectFit}
               />

@@ -21,4 +21,16 @@ export interface Props {
   desktopMarginBottom?: MarginBottomStyleType;
   errorMessage?: string;
   optionSetErrorMessage?: string;
+  /** {max} is replaced with the maximum quantity per cart */
+  maxQuantityErrorText?: string;
+  /** {min} is replaced with the minimum quantity per cart */
+  minQuantityErrorText?: string;
+  cartLineLimitErrorText?: string;
+  productUnavailableErrorText?: string;
+  outOfStockErrorText?: string;
+  loginRequiredErrorText?: string;
+  accountDisabledErrorText?: string;
+  /** Shown when the cart was closed meanwhile, e.g. ordered in another tab */
+  cartNotOpenErrorText?: string;
+  invalidEmailErrorText?: string;
 }

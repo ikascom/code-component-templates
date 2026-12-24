@@ -98,4 +98,19 @@ export interface Props {
   openMenuAriaLabel?: string;
   mobileDrawerAriaLabel?: string;
   mobileDrawerCloseAriaLabel?: string;
+  /** Shown for every cart error that has no message of its own */
+  cartErrorMessage?: string;
+  /** {max} is replaced with the maximum quantity per cart, when known */
+  cartMaxQuantityErrorText?: string;
+  /** {min} is replaced with the minimum quantity per cart, when known */
+  cartMinQuantityErrorText?: string;
+  cartLineLimitErrorText?: string;
+  cartProductUnavailableErrorText?: string;
+  cartOutOfStockErrorText?: string;
+  cartOptionsErrorText?: string;
+  cartLoginRequiredErrorText?: string;
+  cartAccountDisabledErrorText?: string;
+  cartNotOpenErrorText?: string;
+  cartInvalidEmailErrorText?: string;
+  cartErrorCloseAriaLabel?: string;
 }

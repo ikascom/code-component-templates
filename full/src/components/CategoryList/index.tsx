@@ -266,6 +266,7 @@ export function CategoryList(props: Props) {
                       <ProductCard
                         product={product}
                         addToCartText={addToCartText}
+                        cartErrorTexts={props}
                         addedToCartText={addedToCartText}
                         outOfStockText={outOfStockText}
                         badgeText={badgeText}
