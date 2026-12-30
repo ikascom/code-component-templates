@@ -97,7 +97,7 @@ These commands update `ikas.config.json`, `types.ts`, `global-types.ts`, AND `sr
 ```
 src/
 ├── components/
-│   ├── ProductList/
+│   ├── ProductListSection/
 │   │   ├── index.tsx         # imports from ../../sub-components/...
 │   │   ├── types.ts          # auto-generated (CLI-managed)
 │   │   └── styles.css
@@ -106,7 +106,7 @@ src/
     ├── ProductCard/
     │   ├── index.tsx          # sub-component with inline Props
     │   └── styles.css
-    └── FilterSidebar/
+    └── FilterPanel/
         ├── index.tsx
         └── styles.css
 ```
@@ -121,277 +121,50 @@ src/
 
 ```tsx
 // src/sub-components/ProductCard/index.tsx — inline Props, no types.ts
+import { observer } from "@ikas/component-utils";
 import { IkasProduct, getSelectedProductVariant } from "@ikas/bp-storefront";
 
-interface Props { product: IkasProduct; }
+interface Props { product: IkasProduct; showPrice: boolean; ... }
 
-export default function ProductCard({ product }: Props) { ... }
+const ProductCard = observer(function ProductCard({ product, showPrice, ... }: Props) { ... });
+export default ProductCard;
 ```
 
-## SVG Icons
+## Shared Code in This Project
 
-**CRITICAL: Never write inline `<svg>` in components or sub-components.**
-All icons live in `src/sub-components/icons/index.tsx` as named exports.
+Look in `src/sub-components/` before you write a new piece. These are the ones most useful in a new section. Read the `Props` of a sub-component in its `index.tsx` before using it.
+
+| Sub-component        | Purpose                                                        |
+| -------------------- | -------------------------------------------------------------- |
+| `ProductSliderTrack` | Horizontal product carousel with arrows, renders `ProductCard` |
+| `ProductCard`        | Product card for sliders                                       |
+| `ProductListCard`    | Product card for grids, with an optional add-to-cart button    |
+| `ProductRating`      | Star rating with review count                                  |
+| `BlogCard`           | Blog post card                                                 |
+| `AccountSidebar`     | Navigation of the account pages                                |
+| `ConsentModal`       | Modal with a title and HTML content                            |
+| `ScrollIndicator`    | "Scroll down" button of the hero sections                      |
+
+`ProductCard` (also inside `ProductSliderTrack`) does not bring the styles of its badge, original price and savings: they are in `src/components/MultiTabProductSlider/styles.css`. Copy the ones you need into your section's `styles.css`.
 
 ```tsx
-// Adding a new icon — IconProps extends SVGAttributes<SVGSVGElement>
-export function HeartSVG({ className, ...props }: IconProps) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      className={`kombos-icon ${className}`}
-      {...props}
-    >
-      <path d="M20.84 4.61..." fill="currentColor" />
-    </svg>
-  );
-}
-
-// Using it
-import { HeartSVG } from "../../sub-components/icons";
-<HeartSVG />;
+import ProductRating from "../../sub-components/ProductRating";
 ```
 
-### Rules
-
-- One file (`index.tsx`) holds all icons — no separate files per icon
-- `IconProps` extends `SVGAttributes<SVGSVGElement>` from Preact — accepts all standard SVG attributes
-- Pattern: `{ className, ...props }` with `className={`kombos-icon ${className}`}` and `{...props}` spread
-- Icons use `fill="currentColor"` — they inherit color from the parent element's CSS `color` property
-- Before adding a new icon, check if it already exists in the file
-
-### Sizing Icons
-
-**CRITICAL: Never pass `width`/`height` props to size icons.** Icon sizing is controlled via CSS `font-size` on the parent element or a wrapping class.
-
-The `.kombos-icon` base class uses `width: 1em; height: 1em` so icons scale with `font-size`.
-
-```css
-/* Size an icon via font-size on the parent or the icon itself */
-.my-section__icon-btn {
-  font-size: 1.5rem;
-} /* icon inside will be 24x24 */
-.my-section__small-icon {
-  font-size: 1rem;
-} /* icon will be 16x16 */
-```
+`src/utils/cartErrors.ts` has the cart helpers. Run every cart change through `runCartOperation`: it returns `true` on success, and on failure the Header shows the error message.
 
 ```tsx
-/* In JSX — no width/height props needed */
-<button className="my-section__icon-btn"><HeartSVG /></button>
-<span className="my-section__small-icon"><PackageSVG /></span>
+import { getProductCartLimits, runCartOperation } from "../../utils/cartErrors";
+
+const added = await runCartOperation(
+  () => addItemToCart(variant, product, 1),
+  getProductCartLimits(product),
+);
 ```
 
-## Button Sub-Component
+**This project has no shared button, input, form field or icon component, and no class name helper.** Write native elements and inline `<svg>`, and style them in the component's own `styles.css`. `src/components/Contact` shows the form, input and button styles of this theme.
 
-**CRITICAL: Never write custom button styles in components.** All buttons MUST use `src/sub-components/Button`.
-Import: `import Button from "../../sub-components/Button";`
-
-### Variants
-
-| Prop      | Values                       | Default     |
-| --------- | ---------------------------- | ----------- |
-| `variant` | `"primary"` \| `"secondary"` | `"primary"` |
-| `size`    | `"xs"` \| `"s"` \| `"m"`     | `"s"`       |
-
-### Size Specs (from Figma)
-
-| Size | Padding   | Typography class   |
-| ---- | --------- | ------------------ |
-| `xs` | 8px 16px  | `text-sm-semibold` |
-| `s`  | 10px 20px | `text-md-semibold` |
-| `m`  | 12px 24px | `text-lg-semibold` |
-
-### Variant Styles
-
-- **Primary:** bg gray-900, text white. Hover: bg gray-800. Disabled: bg gray-300, text gray-50.
-- **Secondary:** bg white, border gray-200, text gray-900. Hover: border gray-300. Disabled: bg gray-50, text gray-300.
-
-All: `border-radius: 6px`, typography class auto-applied by size.
-
-### Usage
-
-```tsx
-import Button from "../../sub-components/Button";
-
-<Button variant="primary" size="s">{t("cart.checkout")}</Button>
-<Button variant="secondary" size="m" disabled>{t("product.soldOut")}</Button>
-<Button variant="primary" size="xs" onClick={handleClick}>{t("common.apply")}</Button>
-```
-
-Extends `JSX.HTMLAttributes<HTMLButtonElement>` — accepts all standard button props (`onClick`, `disabled`, `className`, `aria-label`, etc.).
-When placed in flex containers, add a layout class (e.g. `className="my-section__footer-btn"`) with `flex: 1` for full-width behavior.
-
-## Input Sub-Component
-
-**CRITICAL: Never write custom input styles in components.** All text inputs MUST use `src/sub-components/Input`.
-Import: `import Input from "../../sub-components/Input";`
-
-Input is a pure input field — no label, no helper text. Wrap with `FormItem` for labels and validation messages.
-
-### Props
-
-| Prop       | Type                    | Default | Description                                                          |
-| ---------- | ----------------------- | ------- | -------------------------------------------------------------------- |
-| `password` | `boolean`               | `false` | Shows eye toggle icon for password visibility                        |
-| `disabled` | `boolean`               | `false` | Disabled state                                                       |
-| `leftIcon` | `ComponentChildren`     | —       | Icon rendered on the left (activates search-style border `gray-500`) |
-| `inputRef` | `Ref<HTMLInputElement>` | —       | Ref forwarded to the native `<input>` element                        |
-
-Also extends `InputHTMLAttributes<HTMLInputElement>` — accepts `placeholder`, `value`, `onInput`, `name`, etc.
-
-### Design Specs (from Figma)
-
-- Input field: padding `10px 14px`, border-radius `6px`, border `1px solid gray-200`
-- Input text: `text-md-regular`, color `gray-900`
-- Placeholder: color `gray-400`
-- Hover: border `gray-300`
-- With `leftIcon`: border `gray-500`, padding `10px 12px`, gap `12px`
-- Disabled: bg `gray-50`, text `gray-300`
-
-### Usage
-
-```tsx
-import Input from "../../sub-components/Input";
-
-<Input placeholder={t("auth.emailPlaceholder")} />
-<Input password placeholder={t("auth.passwordPlaceholder")} />
-<Input disabled />
-<Input leftIcon={<MagnifyingGlass1SVG />} placeholder={t("search.placeholder")} />
-```
-
-**Remember:** Use `onInput` instead of `onChange` for text inputs (Preact behavior).
-
-## FormItem Sub-Component
-
-Wraps form controls (Input, select, etc.) with a label and helper/error text.
-Import: `import FormItem from "../../sub-components/FormItem";`
-
-### Props
-
-| Prop         | Type                                    | Default     | Description                                                |
-| ------------ | --------------------------------------- | ----------- | ---------------------------------------------------------- |
-| `label`      | `string`                                | —           | Label text above the input                                 |
-| `status`     | `"default"` \| `"error"` \| `"success"` | `"default"` | Controls border color of child Input and helper text color |
-| `helper`     | `string`                                | —           | Helper/error/success message below the input               |
-| `children`   | `ComponentChildren`                     | —           | The form control (e.g. `<Input />`)                        |
-
-### Design Specs (from Figma)
-
-- Label: `text-xs-medium`, color `gray-700`
-- Helper text: `text-xs-regular`, default `gray-500`
-- Error: border & helper `--kombos-error` (#FF3C48)
-- Success: border & helper `--kombos-success` (#12B76A)
-- Gap between label / input / helper: `4px`
-
-### Usage
-
-```tsx
-import FormItem from "../../sub-components/FormItem";
-import Input from "../../sub-components/Input";
-
-<FormItem label={t("auth.email")}>
-  <Input placeholder={t("auth.emailPlaceholder")} />
-</FormItem>
-
-<FormItem label={t("auth.password")}>
-  <Input password placeholder={t("auth.passwordPlaceholder")} />
-</FormItem>
-
-<FormItem label={t("auth.email")} status="error" helper={t("auth.invalidEmail")}>
-  <Input value="bad@" />
-</FormItem>
-
-<FormItem label={t("auth.email")} status="success" helper={t("auth.validEmail")}>
-  <Input value="ok@ikas.com" />
-</FormItem>
-```
-
-## Media Utilities (`src/utils/media.ts`)
-
-**CRITICAL: Never define local `ASPECT_RATIO_MAP`, `OBJECT_FIT_MAP`, or `ALIGNMENT_MAP` in components.**
-All aspect ratio, object fit, and vertical alignment resolution MUST use the shared helpers from `src/utils/media.ts`.
-
-```tsx
-import {
-  resolveAspectRatio,
-  resolveObjectFit,
-  resolveVerticalAlignment,
-} from "../../utils/media";
-
-// Each function accepts an optional value and returns the CSS string.
-// When undefined is passed, defaults are applied: "Square" → "1 / 1", "Cover" → "cover", "Middle" → "center"
-const ar = resolveAspectRatio(aspectRatio); // e.g. "1 / 1"
-const of = resolveObjectFit(objectFit); // e.g. "cover"
-const va = resolveVerticalAlignment(align); // e.g. "center"
-```
-
-- No need to set defaults in destructuring (`aspectRatio = "Square"`) — the functions handle it
-- Components that only pass these values through to children (e.g. `ProductDetailBundleFurniture`) don't need to import the utils
-
-## Hooks (`src/hooks/`)
-
-### `useScrollLock` — overlay/modal scroll lock (`src/hooks/useScrollLock.ts`)
-
-**CRITICAL: Never write inline `document.body.style.overflow = "hidden"` in components.** All overlay/modal scroll locking MUST use `useScrollLock`.
-
-```tsx
-import { useScrollLock } from "../../hooks/useScrollLock";
-
-// Always-on (mount-triggered overlays: CartSidebar, AddressModal, ImagePreviewModal, SearchModal)
-useScrollLock();
-
-// Conditional (prop-triggered overlays: MobileFilterModal)
-useScrollLock(isOpen);
-
-// With skip-cleanup (overlay handoff: MobileMenu → CartSidebar)
-const skipCleanupRef = useRef(false);
-useScrollLock(true, skipCleanupRef);
-// Set skipCleanupRef.current = true before closing to keep scroll locked for the next overlay
-```
-
-**Parameters:**
-
-- `enabled` (default `true`) — lock when true, unlock cleanup when false or unmount
-- `skipCleanupRef` (optional `RefObject<boolean>`) — when `.current` is true, cleanup skips restoring scroll (for seamless overlay transitions)
-
-**What it does:** calculates scrollbar width, sets `overflow: hidden` + `paddingRight` on body, restores on cleanup.
-
-**Exception:** `Header/index.tsx` uses a raw reset (`overflow = ""`) as a safety cleanup on mount — this is intentionally NOT using the hook.
-
-### `useRedirectIfLoggedIn` — auth page guard (`src/hooks/useRedirectIfLoggedIn.ts`)
-
-Redirects logged-in users away from auth pages (Login, Register, ForgotPassword, RecoverPassword).
-Returns `isChecking: boolean` — render `null` while checking to avoid flash.
-
-```tsx
-import { useRedirectIfLoggedIn } from "../../hooks/useRedirectIfLoggedIn";
-
-const isChecking = useRedirectIfLoggedIn(() => {
-  initLoginForm(loginForm);
-});
-if (isChecking) return null;
-```
-
-## Utility Modules (`src/utils/`)
-
-### `cx()` — className joiner (`src/utils/cx.ts`)
-
-**CRITICAL: Use `cx()` for conditional className assembly.** Never use template literal ternaries for conditional classes.
-
-Wrong: `className={\`base ${cond ? "modifier" : ""}\`}`Correct:`className={cx("base", cond && "modifier")}`
-
-Import: `import { cx } from "../../utils/cx";`
-
-### `getSelectValuePrice()` — option price formatter (`src/utils/optionPrice.ts`)
-
-Formats price for product option select values. Used by ChoiceBox, ChoiceSelect, ChoiceSwatch.
-
-### `isBundleOutOfStock()` — bundle helpers (`src/utils/bundle.ts`)
-
-Bundle validation logic shared across ProductDetailAddToCart and ProductDetailPrices.
+**`get_section_template` output comes from a different theme.** Its imports, CSS variables and utility classes may not exist here. Check each one against `src/` and `src/global.css` and replace what is missing; an undefined CSS variable does not fail the build.
 
 ## Key Patterns
 
@@ -501,11 +274,8 @@ import { t } from "@ikas/bp-storefront";
 
 - **Sections** = page-level, full-width containers (Header, Hero, Product Grid, Footer).
   Set `"type": "section"` via CLI. Use `<section>` root element. Props interface: `Props`.
-  **Sections MUST use `kombos-container` for max-width.** The `<section>` root stays full-width (for background color),
-  but all inner content MUST be wrapped in a `<div className="kombos-container">` (or added to an existing inner div).
-  This limits content to `var(--kombos-max-width)` (1500px) and centers it with `margin: auto`.
-  Padding/layout styles go on the container wrapper, NOT on the `<section>` root.
-  **Exceptions:** Header (sticky, renders child components via IkasComponentRenderer) and HeroSlider (full-width by design) do NOT use the container.
+  The `<section>` root stays full-width (for background color). Wrap the inner content in a `<div>` of the section's own,
+  with `max-width: 1400px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 80px);`. There is no shared container class.
 - **Components** = child elements placed inside sections (buttons, cards, badges).
   Defaults to `"component"`. Use `<div>` root element. Props interface: `Props`.
 
@@ -545,223 +315,95 @@ npx ikas-component config add-prop-group --component "Name" --id content --name 
 npx ikas-component config update-prop --component "Name" --prop title --group content
 ```
 
-## Global Z-Index (Kombos Design System)
+## Global Styles (`src/global.css`)
 
-**CRITICAL: Never hardcode `z-index` values in component CSS.**
-All z-index levels are defined as CSS custom properties in `src/global.css` under `:root`.
+Design values are CSS custom properties under `:root` in `src/global.css`. Use them with `var(...)` in component CSS instead of repeating the value. There are no utility classes: colors, typography and spacing are all set in the component's own `styles.css`.
 
-| Variable              | Value | Usage                                        |
-| --------------------- | ----- | -------------------------------------------- |
-| `--kombos-z-dropdown` | 50    | Dropdown menus                               |
-| `--kombos-z-header`   | 100   | Sticky header                                |
-| `--kombos-z-overlay`  | 200   | Overlays (cart sidebar, mobile menu, modals) |
+### Colors
 
-```css
-.my-dropdown {
-  z-index: var(--kombos-z-dropdown);
-}
-.my-header {
-  z-index: var(--kombos-z-header);
-}
-.my-overlay {
-  z-index: var(--kombos-z-overlay);
-}
-```
+| Variable                 | Value   | Usage                                   |
+| ------------------------ | ------- | --------------------------------------- |
+| `--color-bg`             | #FAF8F5 | Page-toned backgrounds                  |
+| `--color-surface`        | #FFFFFF | Backgrounds of inputs, panels, cards    |
+| `--color-surface-alt`    | #F2EDE8 | Image placeholders, skeletons, hover    |
+| `--color-border`         | #E5DDD5 | Borders and dividers                    |
+| `--color-text-primary`   | #1C1917 | Headings, main text                     |
+| `--color-text-secondary` | #6B6560 | Labels, descriptions                    |
+| `--color-text-muted`     | #A89E97 | Placeholders, dates, notes              |
+| `--color-accent`         | #C9A882 | Primary button background, focus border |
+| `--color-accent-dark`    | #9C7B5A | Primary button hover, accent text       |
+| `--color-accent-light`   | #F7E9D6 | Badge background                        |
+| `--color-error`          | #B91C1C | Error text and border                   |
+| `--color-success`        | #15803D | Success text                            |
+| `--color-overlay-warm`   | #5B2709 | Hover overlay on image link cards       |
 
-## Global Colors (Kombos Design System)
+### Typography
 
-**CRITICAL: Never hardcode hex color values in component CSS.**
-All colors are defined as CSS custom properties in `src/global.css` under `:root`.
-Use `var(--kombos-*)` in component CSS. Only `rgba()` values for overlays/shadows are exempt.
+| Variable         | Value                              | Usage                  |
+| ---------------- | ---------------------------------- | ---------------------- |
+| `--font-display` | "Playfair Display", Georgia, serif | Headings               |
+| `--font-body`    | "DM Sans", system-ui, sans-serif   | Body text, inputs      |
+| `--font-label`   | "DM Sans", system-ui, sans-serif   | Labels, buttons        |
+| `--text-hero`    | clamp(48px, 7vw, 96px)             | Hero title             |
+| `--text-h1`      | clamp(36px, 5vw, 64px)             | Page title             |
+| `--text-h2`      | clamp(28px, 3.5vw, 44px)           | Section title          |
+| `--text-h3`      | clamp(20px, 2.5vw, 28px)           | Card or block title    |
+| `--text-body-lg` | 18px                               | Section description    |
+| `--text-body`    | 16px                               | Body text, inputs      |
+| `--text-small`   | 14px                               | Buttons, notes, errors |
+| `--text-label`   | 12px                               | Form labels, badges    |
 
-### Available Variables
+### Spacing
 
-| Variable            | Hex     | Usage                               |
-| ------------------- | ------- | ----------------------------------- |
-| `--kombos-white`    | #ffffff | Backgrounds, text on dark           |
-| `--kombos-gray-50`  | #fafafa | Hover backgrounds                   |
-| `--kombos-gray-100` | #f6f6f6 | Light borders, image placeholders   |
-| `--kombos-gray-200` | #ececed | Separator borders                   |
-| `--kombos-gray-300` | #c4c4c6 | Disabled/muted borders, muted icons |
-| `--kombos-gray-400` | #9c9c9f | Placeholder/empty state text        |
-| `--kombos-gray-500` | #727276 | Secondary text (sublinks, captions) |
-| `--kombos-gray-600` | #4a4a4f | —                                   |
-| `--kombos-gray-700` | #2e2e33 | Primary text, icons                 |
-| `--kombos-gray-800` | #202025 | —                                   |
-| `--kombos-gray-900` | #14141a | Headings, buttons, badges           |
-| `--kombos-badge-bg` | #ff0000 | Cart badge background               |
+For `padding`, `margin` and `gap`:
 
-### Usage in CSS
+| Variable      | Value |
+| ------------- | ----- |
+| `--space-xs`  | 8px   |
+| `--space-sm`  | 16px  |
+| `--space-md`  | 24px  |
+| `--space-lg`  | 40px  |
+| `--space-xl`  | 64px  |
+| `--space-2xl` | 96px  |
+| `--space-3xl` | 128px |
+
+Sizes without a variable are written in `px`, not `rem`.
+
+### Usage
 
 ```css
 .my-section__title {
-  color: var(--kombos-gray-900);
-}
-.my-section__border {
-  border: 1px solid var(--kombos-gray-100);
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  color: var(--color-text-primary);
 }
 .my-section__btn {
-  background: var(--kombos-gray-900);
-  color: var(--kombos-white);
+  font-family: var(--font-label);
+  font-size: var(--text-small);
+  background: var(--color-accent);
 }
 .my-section__btn:hover {
-  background: var(--kombos-gray-700);
+  background: var(--color-accent-dark);
 }
 ```
-
-### Rules
-
-- Every color in component CSS MUST use a `var(--kombos-*)` variable
-- Only exception: `rgba()` for overlays (`rgba(0,0,0,0.35)`) and box-shadows
-- When props provide dynamic colors (e.g., `backgroundColor`, `textColor`), apply via inline `style` in JSX — CSS variables are for static/design-system colors only
-
-## Global Typography (Kombos Design System)
-
-**CRITICAL: Never write `font-family`, `font-weight`, `font-size`, or `line-height` in component CSS.**
-All typography is defined as utility classes in `src/global.css`. Apply them via `className` in JSX.
-
-**`font-family` is NOT set by typography classes.** The storefront injects a global `* { font-family: ... }` rule
-which acts as the base font. Our typography classes only control `font-weight`, `font-size`, and `line-height`.
-Never add `font-family` in component CSS or global typography classes — let the storefront's global font cascade through.
-
-Font: **Montserrat** | Weights: Regular 400, Medium 500, Semibold 600
-
-### Class Naming Convention
-
-```
-{scale}-{size}-{weight}
-```
-
-- **Scale:** `display` (large headings) or `text` (body/UI text)
-- **Size:** `xxl`, `xl`, `lg`, `md`, `sm`, `xs`
-- **Weight:** `regular`, `medium`, `semibold`
-- **Special variants:** append `-strike` (line-through) or `-underline`
-
-### Available Classes & Sizes
-
-| Class prefix    | Font size | Line height |
-| --------------- | --------- | ----------- |
-| `display-xxl-*` | 72px      | 90px        |
-| `display-xl-*`  | 60px      | 72px        |
-| `display-lg-*`  | 48px      | 60px        |
-| `display-md-*`  | 36px      | 44px        |
-| `display-sm-*`  | 30px      | 38px        |
-| `display-xs-*`  | 24px      | 32px        |
-| `text-xl-*`     | 20px      | 30px        |
-| `text-lg-*`     | 18px      | 28px        |
-| `text-md-*`     | 16px      | 24px        |
-| `text-sm-*`     | 14px      | 20px        |
-| `text-xs-*`     | 12px      | 18px        |
-
-### Usage in JSX
-
-```tsx
-// Combine component class with typography class
-<h1 className="my-section__title display-sm-semibold">{title}</h1>
-<p className="my-section__desc text-md-regular">{description}</p>
-<a className="my-section__link text-sm-medium">{t("common.viewAll")}</a>
-<button className="my-section__btn text-md-semibold">{t("common.addToCart")}</button>
-```
-
-### Responsive Prefixes (Tailwind-style)
-
-- No prefix = mobile/base (all breakpoints)
-- `sm:` = 640px+
-- `md:` = 768px+
-- `lg:` = 1024px+
-
-Usage: `className="text-sm-medium md:text-md-medium lg:text-lg-medium"`
-This renders `text-sm` on mobile, `text-md` on 768px+, `text-lg` on 1024px+.
-
-### Rules
-
-- Every visible text element MUST have a typography class in its `className`
-- Component CSS handles layout, spacing, color, decoration — NOT font properties
-- Only exception: elements with non-standard sizes not in the scale (e.g., 10px badge, 22px logo text) can use inline font properties in component CSS
-- Use responsive prefixes (`sm:`, `md:`, `lg:`) instead of writing font-size media queries in component CSS
 
 ## Responsive Breakpoints
 
-All components use a **mobile-first** approach with three breakpoints: **640px**, **768px**, and **1024px**.
+Styles are **mobile-first** with two main breakpoints:
 
-- Base styles → Small mobile (< 640px: tightest padding, minimal layout)
-- `≥ 640px` → Small tablet (slightly wider padding)
-- `≥ 768px` → Tablet (hamburger menu, mobile logo size, medium padding)
-- `≥ 1024px` → Desktop (full nav, desktop logo size, wider padding)
+- Base styles → mobile
+- `≥ 768px` → tablet
+- `≥ 1024px` → desktop
 
 ```css
-/* Mobile-first: base styles are small mobile, then scale up */
-.my-section__element {
-  padding: 0.625rem 1rem;
-}
-
-@media (min-width: 768px) {
-  .my-section__element {
-    padding: 0.75rem 2rem;
-  }
-  /* tablet adjustments */
+.my-section {
+  padding: var(--space-xl) 0;
 }
 
 @media (min-width: 1024px) {
-  .my-section__element {
-    padding: 0.75rem 4.5rem;
+  .my-section {
+    padding: var(--space-2xl) 0 var(--space-3xl);
   }
-  /* full nav visible, desktop logo size, wider padding */
-}
-```
-
-## CSS Units — rem Convention
-
-**CRITICAL: Use `rem` for all spacing and sizing values. Keep `px` only for borders, border-radius, box-shadow, and outlines.**
-
-Base: `16px = 1rem`. Figma gives pixel values — convert with `value / 16`.
-
-### Convert to rem
-
-- `font-size`, `line-height`
-- `padding`, `margin` (all sides)
-- `gap`, `row-gap`, `column-gap`
-- `width`, `height`, `max-width`, `max-height`, `min-width`, `min-height`
-- `top`, `right`, `bottom`, `left`
-- CSS custom properties for spacing/sizing
-
-### Keep as px
-
-- `border`, `border-width` (1px, 2px borders)
-- `border-radius`
-- `box-shadow`
-- `outline`
-- `@media` breakpoints (640px, 768px, 1024px)
-
-### Common Conversions (Figma px → CSS rem)
-
-| px  | rem   |     | px  | rem   |
-| --- | ----- | --- | --- | ----- |
-| 4   | 0.25  |     | 24  | 1.5   |
-| 6   | 0.375 |     | 28  | 1.75  |
-| 8   | 0.5   |     | 30  | 1.875 |
-| 10  | 0.625 |     | 32  | 2     |
-| 12  | 0.75  |     | 36  | 2.25  |
-| 14  | 0.875 |     | 40  | 2.5   |
-| 16  | 1     |     | 48  | 3     |
-| 18  | 1.125 |     | 60  | 3.75  |
-| 20  | 1.25  |     | 72  | 4.5   |
-
-```css
-/* Correct */
-.my-section {
-  padding: 1rem 1.5rem;
-  gap: 0.75rem;
-}
-.my-section {
-  border: 1px solid var(--kombos-gray-200);
-  border-radius: 6px;
-}
-
-/* Wrong */
-.my-section {
-  padding: 16px 24px;
-  gap: 12px;
 }
 ```
 
