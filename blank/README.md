@@ -37,7 +37,7 @@ An ikas code components project.
 │   │   │   ├── styles.css
 │   │   │   └── types.ts
 │   │   └── index.ts
-│   ├── global.css             # Unscoped global styles
+│   ├── global.css             # Global styles, scoped to this project
 │   └── global-types.ts        # Auto-generated shared enum types
 ├── ikas.config.json
 ├── package.json

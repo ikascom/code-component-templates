@@ -16,14 +16,14 @@ These commands update `ikas.config.json`, `types.ts`, `global-types.ts`, AND `sr
 
 **The CLI does NOT edit your component source.** `remove-prop` and `remove-enum` update `ikas.config.json` and the generated `types.ts` / `global-types.ts` only — `index.tsx`, sub-components, and `styles.css` are untouched. After removing a prop or enum, grep the source for the old identifier and clean up dead references yourself before building.
 
-## MCP Tools (12 tools)
+## MCP Tools
 
 ### Starting a New Section
 | Tool | Purpose |
 |------|---------|
 | `get_section_template(sectionType)` | **Start here** — production-ready starter template (index.tsx + types.ts + styles.css + config) for common sections: header, footer, product-detail, product-list, cart, login, register, hero-banner, blog-post, faq, etc. |
 | `get_framework_guide(topic)` | Framework docs — "ai-workflow", "common-pitfalls", "prop-types", "css-scoping", "form-handling", "imports", "sections-vs-components" |
-| `get_code_example(task)` | Code examples — "add to cart", "variant selection", "image-handling", "product-detail-section", "cart-section" |
+| `list_section_types()` | All template ids for `get_section_template`, including API usage examples ("add-to-cart", "variant-selection", "image-handling") |
 
 ### Looking Up APIs
 | Tool | Purpose |
@@ -52,8 +52,8 @@ These commands update `ikas.config.json`, `types.ts`, `global-types.ts`, AND `sr
 | `npx ikas-component config add-component --name "Name" --type section` | Create component with no props (add later) |
 | `npx ikas-component config add-prop --component "Name" --name title --displayName "Title" --type TEXT --required [--group content]` | Add a single prop incrementally |
 | `npx ikas-component config update-prop --component "Name" --prop title --type RICH_TEXT [--group colors]` | Update a prop's type or group |
-| `npx ikas-component config remove-prop --component "Name" --prop title` | Remove a prop |
-| `npx ikas-component config remove-component --name "Name"` | Remove a component |
+| `npx ikas-component config remove-prop --component "Name" --prop title --yes` | Remove a prop (only after the user agreed) |
+| `npx ikas-component config remove-component --name "Name" --yes` | Remove a component (only after the user agreed) |
 | `npx ikas-component config add-prop-group --component "Name" --id colors --name "Colors" [--description "..."] [--parent style]` | Create a prop group |
 | `npx ikas-component config update-prop-group --component "Name" --id colors [--name "..."] [--description "..."]` | Update a prop group |
 | `npx ikas-component config remove-prop-group --component "Name" --id colors` | Remove a prop group |
@@ -62,6 +62,8 @@ These commands update `ikas.config.json`, `types.ts`, `global-types.ts`, AND `sr
 | `npx ikas-component config update-enum --id <enumId> --name "..." [--options '{"Label":"value"}']` | Update enum name/options |
 | `npx ikas-component config remove-enum --id <enumId>` | Remove enum (fails if any prop still references it) |
 | `npx ikas-component config list-enums` | List all custom enums |
+| `npx ikas-component config set-text --key common.addToCart --text "Add to cart" [--locale en]` | Add or change a fixed UI text, read with `t()` |
+| `npx ikas-component config list-texts` | List the UI texts and the keys each language lacks |
 | `npx ikas-component check --json` | Type-check all components, output errors as JSON |
 | `npx ikas-component build` | Compile server.js + client.js + styles.css per component |
 | `npx ikas-component dev` | Start dev server (Vite 5200 + WebSocket 5201) |
@@ -70,7 +72,7 @@ These commands update `ikas.config.json`, `types.ts`, `global-types.ts`, AND `sr
 
 1. `get_section_template("product-detail-section")` → get starter files + CLI command with --props
 2. For any custom ENUM props the section needs: `config add-enum` **first** (capture the returned `enumTypeId`), then reference it in `add-prop --type ENUM --enumTypeId <id>`. Order matters — an ENUM prop without a pre-existing `enumTypeId` is rejected.
-3. Run the CLI command (creates component + props + types.ts in one step)
+3. Run the CLI command (creates component + props + types.ts in one step). Leave the template's fixed UI text props (buttons, labels, loading, empty state, errors) out of `--props`: add those texts with `config set-text` and read them with `t()`
 4. Write `index.tsx` and `styles.css` using the template (do NOT edit `types.ts` or `global-types.ts` — both are regenerated on every prop/enum mutation)
 5. Look up APIs → `get_model_guide("IkasProduct")`, `get_function_doc("addItemToCart")`
 6. `npx ikas-component check --json` → fix type errors
@@ -103,7 +105,8 @@ src/
 │   └── FilterSidebar/
 │       ├── index.tsx
 │       └── styles.css
-├── global.css                 # unscoped global styles
+├── i18n/                      # fixed UI texts (created by the first `config set-text`)
+├── global.css                 # global styles, scoped to this project
 └── global-types.ts            # auto-generated shared enum types
 ```
 
@@ -219,21 +222,32 @@ Use `onInput` instead of `onChange` for text inputs (Preact behavior).
 import { addItemToCart, IkasProduct, IkasImage } from "@ikas/bp-storefront";
 ```
 
-## No Static Text Rule
+## Text Rule: Content Is a Prop, Fixed UI Text Is `t()`
 
-**CRITICAL: Never hardcode user-visible text in JSX.** All text strings (headings, button labels,
-empty states, loading messages, form labels) MUST be TEXT props with defaultValues.
+**CRITICAL: Never hardcode user-visible text in JSX.** Where a text goes depends on who decides it:
 
-Wrong: `<h1>Sign In</h1>`
-Correct: `<h1>{title}</h1>` with `title` as TEXT prop (defaultValue: "Sign In")
+- **Content the merchant chooses per section** (heading, description, campaign text) → a `TEXT` / `RICH_TEXT` prop with a defaultValue.
+- **Fixed UI text** (button, form label, loading, empty state, error) → a UI text in `src/i18n/`, read with `t()`. Do NOT make these props: they fill the editor panel and have to be translated again in every section.
 
-For button loading states, use two separate props:
-- `submitButtonText` (default: "Sign In")
-- `submittingButtonText` (default: "Signing in...")
+```bash
+npx ikas-component config list-texts   # run first and reuse an existing key
+npx ikas-component config set-text --key auth.signIn --text "Sign In"
+npx ikas-component config set-text --key auth.signingIn --text "Signing in..."
+```
 
-Group text props under a "Texts" propGroup or another specific text group name.
+```tsx
+import { t } from "@ikas/bp-storefront";
 
-**Assistive strings (`aria-label`, `aria-describedby`, `alt`, sr-only text):** if the string is meaningful to end users (e.g. icon-only button label, product image alt), make it a TEXT prop. English literal defaults are acceptable for purely structural labels a merchant would never want to change (e.g. `role="dialog" aria-modal="true"`). When in doubt, make it a prop.
+<h1>{title}</h1>
+<button>{form.isSubmitting ? t("auth.signingIn") : t("auth.signIn")}</button>
+```
+
+- Never edit the files in `src/i18n/` by hand; use the `config` commands.
+- Common store texts (validation messages, field labels) are ready under the `ikas:` prefix: `t("ikas:validation.required")`.
+- Some existing components of this project and the `get_section_template` output still take fixed UI texts as TEXT props. Do not copy that into new code: leave those props out and use `t()`.
+- Full reference: `get_framework_guide("ikas-config")` → "UI Texts (i18n)".
+
+**Assistive strings (`aria-label`, `aria-describedby`, sr-only text)** are fixed UI texts: use `t()`. The `alt` of an image the merchant picks is content: use a prop or the model's own name (e.g. the product name).
 
 ## Sections vs Components
 
