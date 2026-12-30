@@ -25,8 +25,9 @@ These commands update `ikas.config.json`, `types.ts`, `global-types.ts`, AND `sr
 | Tool                                | Purpose                                                                                                                                                                                                                     |
 | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `get_section_template(sectionType)` | **Start here** — production-ready starter template (index.tsx + types.ts + styles.css + config) for common sections: header, footer, product-detail, product-list, cart, login, register, hero-banner, blog-post, faq, etc. |
-| `get_framework_guide(topic)`        | Framework docs — "ai-workflow", "common-pitfalls", "prop-types", "css-scoping", "form-handling", "imports", "sections-vs-components"                                                                                        |
+| `get_framework_guide(topic)`        | Framework docs — "ai-workflow", "common-pitfalls", "prop-types", "css-scoping", "form-handling", "imports", "sections-vs-components", "theme-globals"                                                                       |
 | `list_section_types()`              | All template ids for `get_section_template`, including API usage examples ("add-to-cart", "variant-selection", "image-handling")                                                                                            |
+| `list_theme_globals(project_root)`  | The connected theme's colors (with their exact `cssVar`), text styles, breakpoints and settings. Needs `ikas theme dev` and the open editor                                                                                 |
 
 ### Looking Up APIs
 
@@ -614,6 +615,14 @@ Use `var(--kombos-*)` in component CSS. Only `rgba()` values for overlays/shadow
 - Every color in component CSS MUST use a `var(--kombos-*)` variable
 - Only exception: `rgba()` for overlays (`rgba(0,0,0,0.35)`) and box-shadows
 - When props provide dynamic colors (e.g., `backgroundColor`, `textColor`), apply via inline `style` in JSX — CSS variables are for static/design-system colors only
+
+### Brand Colors the Merchant Manages
+
+- Sections use the `--kombos-*` variables above, not a theme color read in each component.
+- When the merchant should change a color for the whole site from the editor's Styles panel, and the project is connected to a theme, bind the variable to a theme color once, in `src/global.css`: `--kombos-gray-900: var(--<name>, #14141a);`. `<name>` comes from the color's exact `cssVar` in `list_theme_globals`. If the theme has no such color, ask the user, then use `create_theme_global`. Never guess an id or build the name from it.
+- The binding ties the project to that theme: in another theme the hex fallback shows, without an error. Without a connected theme, keep the plain hex value.
+- A color for one section only is a `COLOR` prop.
+- Theme text styles and Theme Settings cannot go into `global.css`; read them in `.tsx`. See `get_framework_guide("theme-globals")`.
 
 ## Global Typography (Kombos Design System)
 

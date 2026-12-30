@@ -17,8 +17,9 @@ These commands update `ikas.config.json`, `types.ts`, and `global-types.ts` auto
 
 ### Starting a New Section
 - get_section_template(sectionType) — **Start here** — production-ready starter template for common sections (header, footer, product-detail, product-list, cart, login, hero-banner, blog-post, faq, etc.)
-- get_framework_guide(topic) — Framework docs ("ai-workflow", "common-pitfalls", "prop-types", "css-scoping", "form-handling", "imports")
+- get_framework_guide(topic) — Framework docs ("ai-workflow", "common-pitfalls", "prop-types", "css-scoping", "form-handling", "imports", "theme-globals")
 - list_section_types() — All template ids for get_section_template, including API usage examples ("add-to-cart", "variant-selection", "image-handling")
+- list_theme_globals(project_root) — The connected theme's colors (with their exact `cssVar`), text styles, breakpoints and settings. Needs `ikas theme dev` and the open editor
 
 ### Looking Up APIs
 - search_docs(query) — Search all storefront API docs and framework guides
@@ -93,6 +94,13 @@ These commands update `ikas.config.json`, `types.ts`, and `global-types.ts` auto
 - CSS: write plain class names — auto-scoped with .cc_{componentId} at build time
 - Events: use onInput (not onChange) for text inputs (Preact behavior)
 - Imports: `import { addItemToCart, IkasProduct } from "@ikas/bp-storefront"`
+
+## Brand Colors
+- `src/global.css` has no variables yet. Define shared design values (brand colors, spacing) there once, under `:root`, and use them with `var(...)` in component CSS.
+- When the merchant should change a color for the whole site from the editor's Styles panel, and the project is connected to a theme, bind the variable to a theme color once, in `src/global.css`: `--color-primary: var(--<name>, #2563eb);`. `<name>` comes from the color's exact `cssVar` in `list_theme_globals`. If the theme has no such color, ask the user, then use `create_theme_global`. Never guess an id or build the name from it.
+- The binding ties the project to that theme: in another theme the hex fallback shows, without an error. Without a connected theme, keep the plain hex value.
+- A color for one section only is a `COLOR` prop.
+- Theme text styles and Theme Settings cannot go into `global.css`; read them in `.tsx`. See `get_framework_guide("theme-globals")`.
 
 ## Text Rule: Content Is a Prop, Fixed UI Text Is t()
 **CRITICAL: Never hardcode user-visible text in JSX.** Where a text goes depends on who decides it:
